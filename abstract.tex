@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[top=0.9in, bottom=0.9in, left=1in, right=1in]{geometry}
+\usepackage{authblk}
+\usepackage{setspace}
+\usepackage{abstract}
+\usepackage{amsmath}
+
+% Abstract title: Large, Bold, Centered
+\renewcommand{\abstractnamefont}{\Large\bfseries}
+\renewcommand{\abstracttextfont}{\normalfont}
+\renewcommand{\absnamepos}{center}
+
+\title{\textbf{MITRA: An Agentic RAG Pipeline with Hierarchical Retrieval for On-Premise Knowledge Access in Physics Collaborations}}
+
+\author[1]{S Shriprasad}
+\author[1]{Ananyaa S}
+\author[2]{Abhishikth Mallampalli}
+\author[1]{Patanjali SLPSK}
+
+\affil[1]{\small Wadhwani School of Data Science and AI, IIT Madras, Chennai}
+\affil[2]{\small Department of Physics, University of Wisconsin--Madison, Madison, WI}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Large experimental physics collaborations, such as the Compact Muon Solenoid (CMS) experiment at CERN with $\sim$4\,000 scientists, are routinely split into dozens of specialised working groups. Keeping pace with results from neighbouring groups is a persistent challenge: communication cycles span weeks, and keyword search tools fail to capture the semantic context of natural-language queries. We present MITRA (Multi-agent Intelligent Text Retrieval and Analysis), a fully on-premise Retrieval-Augmented Generation (RAG) system that provides instant, cited answers to natural-language questions about physics analyses and detector operations.
+
+\medskip
+\noindent
+This implementation advances the original MITRA prototype by rebuilding the orchestration layer with LangGraph---a stateful, fault-tolerant multi-agent graph with SQLite checkpointing for GPU-preemption resilience---and migrating the vector store to LanceDB, which supports analysis-aware pre-filtering to eliminate cross-analysis context contamination. A hierarchical parent-child storage scheme replaces flat chunking: compact child chunks are embedded into LanceDB for precise retrieval while full-paragraph parent text is stored in SQLite and passed to the LLM for generation. The system uses Gemma-3-4b-it as the generative backbone, Nomic-Embed-Text-v1.5 (768-dim) for embeddings, and BGE-Reranker-v2-m3 as a cross-encoder reranker. Two document streams are supported---\emph{analysis documents} (LaTeX/HTML physics notes) and \emph{shifter documents} (detector on-call guides)---each tagged with a unique identifier gating vector search to the relevant subset. The entire stack runs on a single NVIDIA Tesla T4 (15\,GB VRAM) with models loaded and unloaded on demand, demonstrating that privacy-preserving on-premise AI is accessible without dedicated infrastructure.
+\end{abstract}
+
+\vspace{1em}
+\noindent\textbf{Keywords:} Agentic AI, Retrieval-Augmented Generation, Hierarchical Retrieval,
+Large Language Models, LangGraph, High Energy Physics, CMS Collaboration,
+On-premise AI, Privacy-Preserving AI, Vector Database.
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
