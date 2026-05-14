@@ -28,7 +28,7 @@ const DbIcon = ({ color = '#D69E2E', size = 24 }: { color?: string; size?: numbe
 
 const OverviewDiagram = () => {
   return (
-    <svg viewBox="0 0 1100 560" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', fontFamily: "'Inter', 'Segoe UI', sans-serif" }}>
+    <svg viewBox="0 0 1110 530" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', fontFamily: "'Inter', 'Segoe UI', sans-serif" }}>
       <defs>
         <filter id="shadow" x="-3%" y="-3%" width="106%" height="110%">
           <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#000" floodOpacity="0.08" />
@@ -73,89 +73,116 @@ const OverviewDiagram = () => {
         <text x="84" y="80" fontSize="13" fill="#4A5568">question about physics</text>
       </g>
 
-      {/* ═══ CENTER: MITRA ═══ */}
-      <g transform="translate(380, 55)">
-        <rect x="0" y="0" width="310" height="250" rx="14" fill="url(#mitraGrad)" stroke="#111827" strokeWidth="1.5" filter="url(#shadowHeavy)" />
-        <rect x="0" y="0" width="310" height="5" rx="3" fill="#D69E2E" />
-        {/* Search icon */}
-        <g transform="translate(18, 18)" filter="url(#glow)">
-          <circle cx="14" cy="14" r="10" fill="#D69E2E20" stroke="#D69E2E" strokeWidth="2" />
-          <line x1="21" y1="21" x2="30" y2="30" stroke="#D69E2E" strokeWidth="2.5" strokeLinecap="round" />
+      {/* ═══ CENTER: MITRA (compact) ═══ */}
+      <g transform="translate(400, 65)">
+        <rect x="0" y="0" width="280" height="185" rx="14" fill="url(#mitraGrad)" stroke="#111827" strokeWidth="1.5" filter="url(#shadowHeavy)" />
+        <rect x="0" y="0" width="280" height="5" rx="3" fill="#D69E2E" />
+        <g transform="translate(16, 16)" filter="url(#glow)">
+          <circle cx="12" cy="12" r="9" fill="#D69E2E20" stroke="#D69E2E" strokeWidth="2" />
+          <line x1="18" y1="18" x2="26" y2="26" stroke="#D69E2E" strokeWidth="2.5" strokeLinecap="round" />
         </g>
-        <text x="58" y="40" fontSize="26" fontWeight="800" fill="#FFF">MITRA</text>
-        <text x="18" y="75" fontSize="14" fill="#D1D5DB">Documents are parsed, converted to</text>
-        <text x="18" y="94" fontSize="14" fill="#D1D5DB">Markdown, tagged with metadata, and</text>
-        <text x="18" y="113" fontSize="14" fill="#D1D5DB">stored in a hierarchical two-store</text>
-        <text x="18" y="132" fontSize="14" fill="#D1D5DB">database system.</text>
-        <rect x="18" y="145" width="274" height="26" rx="5" fill="#1F293780" />
-        <text x="155" y="163" textAnchor="middle" fontSize="10.5" fill="#9CA3AF" fontFamily="monospace">LaTeX/HTML → Markdown → Tagged → DB</text>
-        <g transform="translate(60, 190)">
-          <DbIcon color="#D69E2E" size={22} />
-          <text x="28" y="15" fontSize="11" fill="#D1D5DB" fontWeight="600">SQLite</text>
+        <text x="52" y="34" fontSize="24" fontWeight="800" fill="#FFF">MITRA</text>
+        <text x="16" y="62" fontSize="13" fill="#D1D5DB">Documents parsed, converted to</text>
+        <text x="16" y="79" fontSize="13" fill="#D1D5DB">Markdown, tagged, and stored in a</text>
+        <text x="16" y="96" fontSize="13" fill="#D1D5DB">hierarchical two-store DB system.</text>
+        <rect x="16" y="110" width="248" height="24" rx="5" fill="#1F293780" />
+        <text x="140" y="126" textAnchor="middle" fontSize="10" fill="#9CA3AF" fontFamily="monospace">LaTeX/HTML → Markdown → Tagged → DB</text>
+        <g transform="translate(45, 145)">
+          <DbIcon color="#D69E2E" size={20} />
+          <text x="24" y="14" fontSize="11" fill="#D1D5DB" fontWeight="600">SQLite</text>
         </g>
-        <g transform="translate(180, 190)">
-          <DbIcon color="#D69E2E" size={22} />
-          <text x="28" y="15" fontSize="11" fill="#D1D5DB" fontWeight="600">LanceDB</text>
+        <g transform="translate(155, 145)">
+          <DbIcon color="#D69E2E" size={20} />
+          <text x="24" y="14" fontSize="11" fill="#D1D5DB" fontWeight="600">LanceDB</text>
         </g>
       </g>
 
       {/* ═══ RIGHT SIDE: DATA CONTRIBUTORS ═══ */}
-      <g transform="translate(780, 50)">
-        <rect x="0" y="0" width="300" height="400" rx="12" fill="#FFFDF7" stroke="#E5C07B" strokeWidth="1.5" filter="url(#shadow)" />
+      <g transform="translate(750, 50)">
+        <rect x="0" y="0" width="340" height="400" rx="12" fill="#FFFDF7" stroke="#E5C07B" strokeWidth="1.5" filter="url(#shadow)" />
         <text x="20" y="28" fontSize="18" fontWeight="700" fill="#92400E">Data Contributors</text>
 
         {[
-          { y: 42, label: 'Analysis Group 1', sub: 'Upload LaTeX / HTML physics notes', color: '#B7791F', stroke: '#E5C07B' },
-          { y: 112, label: 'Analysis Group 2', sub: 'Upload LaTeX / HTML physics notes', color: '#B7791F', stroke: '#E5C07B' },
-          { y: 182, label: 'Analysis Group 3 ...', sub: 'Upload LaTeX / HTML physics notes', color: '#B7791F', stroke: '#E5C07B' },
-          { y: 260, label: 'Shifter / Operator', sub: 'Upload HTML shift guides, DQM docs', color: '#2563EB', stroke: '#3B82F6' },
-          { y: 330, label: 'Engineer', sub: 'Procedures, wikis', color: '#059669', stroke: '#059669' },
+          { y: 42, label: 'Analysis Group 1', color: '#B7791F', stroke: '#E5C07B' },
+          { y: 112, label: 'Analysis Group 2', color: '#B7791F', stroke: '#E5C07B' },
+          { y: 182, label: 'Analysis Group 3 ...', color: '#B7791F', stroke: '#E5C07B' },
+          { y: 260, label: 'Shifter / Operator', color: '#2563EB', stroke: '#3B82F6' },
+          { y: 330, label: 'Engineer', color: '#059669', stroke: '#059669' },
         ].map((item, i) => (
           <g key={i} transform={`translate(12, ${item.y})`}>
-            <rect x="0" y="0" width="276" height="60" rx="10" fill="white" stroke={item.stroke} strokeWidth="1.3" filter="url(#shadow)" />
+            <rect x="0" y="0" width="316" height="60" rx="10" fill="white" stroke={item.stroke} strokeWidth="1.3" filter="url(#shadow)" />
             <g transform="translate(10, 6)"><UserAvatar color={item.color} size={44} /></g>
-            <g transform="translate(60, 12)"><DocStack color={item.color} size={22} /></g>
-            <text x="90" y="28" fontSize="14" fontWeight="700" fill="#1A202C">{item.label}</text>
-            <text x="90" y="46" fontSize="12" fill="#4A5568">{item.sub}</text>
+            <text x="64" y="24" fontSize="14" fontWeight="700" fill="#1A202C">{item.label}</text>
+            {/* LaTeX and Markdown logos inline */}
+            {i < 3 && (
+              <g transform="translate(64, 32)">
+                {/* LaTeX-style logo */}
+                <rect x="0" y="0" width="38" height="16" rx="3" fill="#E8E8E8" stroke="#888" strokeWidth="0.5" />
+                <text x="19" y="12" textAnchor="middle" fontSize="8" fontWeight="700" fill="#333" fontFamily="serif">LaTeX</text>
+                {/* HTML logo */}
+                <rect x="44" y="0" width="38" height="16" rx="3" fill="#E44D26" stroke="#C53D1B" strokeWidth="0.5" />
+                <text x="63" y="12" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFF">HTML</text>
+                {/* Markdown logo */}
+                <rect x="88" y="0" width="28" height="16" rx="3" fill="#083FA1" stroke="#062D75" strokeWidth="0.5" />
+                <text x="102" y="12" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FFF">MD</text>
+              </g>
+            )}
+            {i === 3 && (
+              <g transform="translate(64, 32)">
+                <rect x="0" y="0" width="38" height="16" rx="3" fill="#E44D26" stroke="#C53D1B" strokeWidth="0.5" />
+                <text x="19" y="12" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFF">HTML</text>
+                <rect x="44" y="0" width="28" height="16" rx="3" fill="#083FA1" stroke="#062D75" strokeWidth="0.5" />
+                <text x="58" y="12" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FFF">MD</text>
+              </g>
+            )}
+            {i === 4 && (
+              <g transform="translate(64, 32)">
+                <rect x="0" y="0" width="38" height="16" rx="3" fill="#E44D26" stroke="#C53D1B" strokeWidth="0.5" />
+                <text x="19" y="12" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFF">HTML</text>
+                <rect x="44" y="0" width="28" height="16" rx="3" fill="#083FA1" stroke="#062D75" strokeWidth="0.5" />
+                <text x="58" y="12" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FFF">MD</text>
+              </g>
+            )}
           </g>
         ))}
       </g>
 
-      {/* ─── Arrows: Contributors → MITRA ─── */}
-      <path d="M 780 122 C 740 122 720 135 695 135" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
-      <path d="M 780 192 C 740 192 720 175 695 175" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
-      <path d="M 780 262 C 740 262 720 220 695 220" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
-      <path d="M 780 340 C 740 340 720 260 695 260" fill="none" stroke="#2563EB" strokeWidth="2" markerEnd="url(#arrowBlue)" />
-      <path d="M 780 410 C 740 410 720 285 695 285" fill="none" stroke="#059669" strokeWidth="2" markerEnd="url(#arrowGreen)" />
+      {/* ─── Arrows: Contributors → MITRA (curved, flowing) ─── */}
+      <path d="M 750 122 C 720 122 710 117 690 115" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
+      <path d="M 750 192 C 720 185 710 160 690 150" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
+      <path d="M 750 262 C 715 255 710 200 690 185" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
+      <path d="M 750 340 C 710 330 705 230 690 210" fill="none" stroke="#2563EB" strokeWidth="2" markerEnd="url(#arrowBlue)" />
+      <path d="M 750 410 C 710 395 705 255 690 235" fill="none" stroke="#059669" strokeWidth="2" markerEnd="url(#arrowGreen)" />
 
       {/* ─── Arrows: User ↔ MITRA ─── */}
-      <path d="M 270 115 C 320 115 350 125 375 125" fill="none" stroke="#2D3748" strokeWidth="2.5" markerEnd="url(#arrowDark)" />
-      <text x="295" y="105" fontSize="14" fontWeight="700" fill="#2D3748">Query</text>
+      <path d="M 270 115 C 320 110 360 110 395 110" fill="none" stroke="#2D3748" strokeWidth="2.5" markerEnd="url(#arrowDark)" />
+      <text x="310" y="100" fontSize="14" fontWeight="700" fill="#2D3748">Query</text>
 
-      <path d="M 380 175 C 340 175 300 155 270 155" fill="none" stroke="#059669" strokeWidth="2.5" strokeDasharray="7,4" markerEnd="url(#arrowGreen)" />
-      <text x="288" y="195" fontSize="14" fontWeight="700" fill="#059669">Cited Answer</text>
+      <path d="M 400 155 C 360 160 310 155 270 150" fill="none" stroke="#059669" strokeWidth="2.5" strokeDasharray="7,4" markerEnd="url(#arrowGreen)" />
+      <text x="305" y="175" fontSize="14" fontWeight="700" fill="#059669">Cited Answer</text>
 
       {/* ═══ BELOW USER: QUERY CLASSIFICATION ═══ */}
-      <line x1="150" y1="172" x2="150" y2="210" stroke="#2D3748" strokeWidth="1.5" markerEnd="url(#arrowDark)" />
-      <text x="150" y="235" textAnchor="middle" fontSize="18" fontWeight="700" fill="#1A202C">Query Classification</text>
+      <line x1="150" y1="177" x2="150" y2="210" stroke="#2D3748" strokeWidth="1.5" markerEnd="url(#arrowDark)" />
+      <text x="190" y="232" textAnchor="middle" fontSize="17" fontWeight="700" fill="#1A202C">Query Classification</text>
 
-      {/* Mode pills */}
-      <rect x="45" y="252" width="135" height="34" rx="17" fill="#FEF3C7" stroke="#D69E2E" strokeWidth="2" filter="url(#shadow)" />
-      <text x="112" y="274" textAnchor="middle" fontSize="13" fontWeight="700" fill="#78350F">Analysis Mode</text>
+      {/* Mode pills side by side (distinct colors from query types) */}
+      <rect x="55" y="248" width="128" height="32" rx="16" fill="#F3E8FF" stroke="#7C3AED" strokeWidth="2" filter="url(#shadow)" />
+      <text x="119" y="269" textAnchor="middle" fontSize="13" fontWeight="700" fill="#5B21B6">Analysis Mode</text>
 
-      <rect x="195" y="252" width="135" height="34" rx="17" fill="#DBEAFE" stroke="#3B82F6" strokeWidth="2" filter="url(#shadow)" />
-      <text x="262" y="274" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1E3A5F">Shifter Mode</text>
+      <rect x="198" y="248" width="128" height="32" rx="16" fill="#FDE8E8" stroke="#E11D48" strokeWidth="2" filter="url(#shadow)" />
+      <text x="262" y="269" textAnchor="middle" fontSize="13" fontWeight="700" fill="#9F1239">Shifter Mode</text>
 
-      {/* ─── Arrows: both modes → all three query type cards ─── */}
-      {/* Single combined arrow from both modes merging down to a center point, then branching to all 3 cards */}
-      <path d="M 112 288 L 112 300 L 190 300" fill="none" stroke="#2D3748" strokeWidth="1.5" />
-      <path d="M 262 288 L 262 300 L 190 300" fill="none" stroke="#2D3748" strokeWidth="1.5" />
-      {/* Center junction dot */}
-      <circle cx="190" cy="300" r="4" fill="#2D3748" />
-      {/* Branch to each card */}
-      <path d="M 190 300 L 110 320" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
-      <path d="M 190 300 L 340 320" fill="none" stroke="#2563EB" strokeWidth="2" markerEnd="url(#arrowBlue)" />
-      <path d="M 190 300 L 565 320" fill="none" stroke="#065F46" strokeWidth="2" markerEnd="url(#arrowTeal)" />
+      {/* Both modes apply to all 3 types — show with a clean horizontal line + 3 vertical drops */}
+      <line x1="55" y1="295" x2="326" y2="295" stroke="#4A5568" strokeWidth="2" />
+      {/* Vertical connectors from modes down to the line */}
+      <line x1="119" y1="282" x2="119" y2="295" stroke="#7C3AED" strokeWidth="2" />
+      <line x1="262" y1="282" x2="262" y2="295" stroke="#E11D48" strokeWidth="2" />
+      {/* Three drops from the line to each card */}
+      <line x1="110" y1="295" x2="110" y2="320" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
+      <line x1="340" y1="295" x2="340" y2="320" stroke="#2563EB" strokeWidth="2" markerEnd="url(#arrowBlue)" />
+      <line x1="570" y1="295" x2="570" y2="320" stroke="#065F46" strokeWidth="2" markerEnd="url(#arrowTeal)" />
+      {/* Extend the horizontal line to reach Summary card */}
+      <line x1="326" y1="295" x2="570" y2="295" stroke="#4A5568" strokeWidth="2" />
 
       {/* ═══ QUERY TYPE CARDS ═══ */}
       {/* Comparison */}
@@ -193,8 +220,7 @@ const OverviewDiagram = () => {
         <text x="14" y="42" fontSize="12" fill="#1E3A5F"><tspan fontWeight="700">Shifter docs: </tspan>CMS detector shift procedures, on-call instructions, DQM monitoring guides</text>
       </g>
 
-      {/* Footer */}
-      <text x="20" y="540" fontSize="11" fill="#94A3B8" fontWeight="500">CMS Collaboration @ CERN  |  ~4000 scientists  |  200+ working groups</text>
+      {/* Footer removed */}
     </svg>
   );
 };
