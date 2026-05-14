@@ -10,15 +10,19 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 
+% 3-column layout
 \newlength{\sepwidth}
 \newlength{\colwidth}
-\setlength{\sepwidth}{0.03\paperwidth}
-\setlength{\colwidth}{0.45\paperwidth}
+\setlength{\sepwidth}{0.02\paperwidth}
+\setlength{\colwidth}{0.30\paperwidth}
 
 \newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
 
-\logoright{\includegraphics[height=12cm]{logos/WSAI_Logo_new.png}}
-\logoleft{\includegraphics[height=10cm]{logos/IIT_Madras_Logo.svg.png}}
+% Shrink title to fit 2-3 lines
+\setbeamerfont{headline title}{size=\LARGE,series=\bfseries}
+
+\logoright{\includegraphics[height=10cm]{logos/WSAI_Logo_new.png}}
+\logoleft{\includegraphics[height=8cm]{logos/IIT_Madras_Logo.svg.png}}
 
 \footercontent{
 	WSAI Workshop 2026, IIT Madras \hfill
@@ -33,9 +37,6 @@
 \setlength{\bibparsep}{0pt}
 \renewcommand{\pgfuseimage}[1]{\includegraphics[scale=2.0]{#1}}
 
-% Shrink title font to fit on 2 lines
-\setbeamerfont{headline title}{size=\LARGE,series=\bfseries}
-
 \title{MITRA: An Agentic RAG Pipeline with Hierarchical Retrieval for On-Premise Knowledge Access in Physics Collaborations}
 
 \author{S Shriprasad \inst{1} \and Ananyaa S \inst{1} \and Abhishikth Mallampalli \inst{2} \and Patanjali SLPSK \inst{1}}
@@ -49,125 +50,171 @@
 \begin{frame}[t]
 
 %% ===========================
-%% FULL-WIDTH: Introduction
-%% ===========================
-\begin{columns}[t]
-\begin{column}{2\colwidth+\sepwidth}
-\begin{block}{Introduction}
-
-Large physics collaborations such as CMS (${\sim}4\,000$ scientists) produce vast documentation (analysis notes, shift guides, wikis) yet retrieval remains slow because keyword search fails on jargon ($p_T$ cut $\neq$ transverse momentum requirement). \textbf{MITRA}~\parencite{mitra2025} (\textit{Multi-agent Intelligent Text Retrieval and Analysis}) is a fully on-premise RAG system providing instant, cited answers. This work rebuilds orchestration with \textbf{LangGraph}~\parencite{langgraph}, migrates the vector store to \textbf{LanceDB}~\parencite{lancedb} with analysis-aware pre-filtering, and introduces hierarchical parent-child storage on a single \textbf{NVIDIA Tesla T4 (15\,GB VRAM)}.
-
-\end{block}
-\end{column}
-\end{columns}
-
-%% ===========================
-%% TWO-COLUMN BODY
+%% THREE-COLUMN BODY
 %% ===========================
 \begin{columns}[t]
 \separatorcolumn
 
-%% ========== LEFT COLUMN ==========
+%% ========== COLUMN 1 (LEFT) ==========
 \begin{column}{\colwidth}
 
 % --------------------------------------------------
-\begin{block}{Motivation \& Problem}
+\begin{block}{1. Objective / Goal}
 
-\begin{itemize}
-	\item CMS has $>$200 working groups producing dense analysis notes, shift guides, and internal documentation, much of which remains \textbf{underutilised}.
-	\item \textbf{Keyword search fails} on domain jargon: colloquial phrasing vs.\ formal notation leads to zero recall.
-	\item Existing solutions such as chATLAS~\parencite{chATLAS} rely on \textbf{cloud APIs} where proprietary data leaves the server.
-	\item \textbf{No on-premise system} addresses analysis retrieval, operational documentation, and agentic orchestration on commodity hardware.
-\end{itemize}
+Large physics collaborations such as CMS (${\sim}4\,000$ scientists, 200+ working groups) produce vast documentation that remains underutilised because keyword search fails on physics jargon. \textbf{MITRA} provides instant, cited answers to natural-language questions, fully on-premise.
+
+\vspace{0.5ex}
+\badge{Single 16 GB GPU} \quad \badge{No Internet Required}\\[0.5ex]
+\badge{Privacy-Preserving} \quad \badge{Open-Source Models}
 
 \end{block}
 
 % --------------------------------------------------
-\begin{block}{Hierarchical Storage Architecture}
-
-Dense vector search on small chunks yields high precision but strips paragraph context needed by the LLM. MITRA uses a \textbf{two-store, parent-child} design: vector search finds the needle, relational lookup provides the haystack.
+\begin{block}{2. Overview / Background}
 
 \begin{figure}
-	\centering
-	\includegraphics[width=0.75\linewidth]{storage_light_nobg.pdf}
-	\caption{Two-store schema. SQLite holds metadata and full parent text; LanceDB stores 768-dim child vectors with pre-filtering. The \textcolor{red}{\textbf{child\_uuid}} bridge connects results to full context.}
+\centering
+\includegraphics[width=\linewidth]{overview.pdf}
+\caption{System overview: data contributors upload documents, MITRA processes and stores them; researchers query with natural language, receiving cited answers. Three query types are supported.}
 \end{figure}
 
-\heading{Key Design Decisions}
-\begin{itemize}
-	\item \textbf{Child chunks} (512 tokens) embedded via Nomic-Embed-v1.5~\parencite{nomic} (768-dim) into LanceDB, tagged with \texttt{analysis\_id}/\texttt{shifter\_id} for \texttt{WHERE}-clause pre-filtering.
-	\item \textbf{Parent sections} (full paragraphs) in SQLite, fetched via \texttt{parent\_uuid} after search to give the LLM complete context.
-	\item \textbf{Document catalog}: per-file metadata embedded separately; the Router resolves vague queries to specific \texttt{analysis\_id}s before chunk search.
-	\item \textbf{State checkpointer}: LangGraph serialises node outputs to SQLite; on GPU preemption the pipeline resumes at the interrupted node.
-\end{itemize}
-
 \end{block}
 
 % --------------------------------------------------
-\begin{block}{Methodology \& Agentic Pipeline}
+\begin{block}{3. Experiment Setup}
 
-MITRA employs a \textbf{LangGraph}-orchestrated agentic pipeline: a stateful directed graph with conditional routing, retry loops, and GPU-preemption recovery.
-
-\heading{Data Ingestion}
-\textbf{Analysis documents} (\LaTeX/HTML physics notes) and \textbf{shifter documents} (HTML detector guides) are converted to Markdown via pandoc/BeautifulSoup and tagged with YAML frontmatter (\texttt{analysis\_id} or \texttt{shifter\_id}). Each file is split into parent sections (SQLite) and 512-token child chunks (LanceDB). Gemma-3~\parencite{gemma3} extracts physics entities per chunk via two-pass Map-Reduce and prepends them before embedding.
-
-\end{block}
-
-\end{column}
-
-\separatorcolumn
-
-%% ========== RIGHT COLUMN ==========
-\begin{column}{\colwidth}
-
-% --------------------------------------------------
-\begin{block}{Methodology \& Agentic Pipeline (cont.)}
-
-\begin{figure}
-	\centering
-	\includegraphics[width=0.65\linewidth]{agentic_light_nobg.pdf}
-	\caption{LangGraph agentic pipeline with retry loop and conditional branches.}
-\end{figure}
-
-\heading{Query Processing Flow}
-\begin{itemize}
-\item \textbf{Router} (Gemma-3): classifies domain and query type; invokes \texttt{probe\_database} for unknown targets (ReAct pattern); rewrites queries into dense keywords.
-\item \textbf{Retriever}: Nomic-Embed-v1.5 (768-dim) encodes query; LanceDB returns top-20 pre-filtered chunks; each expanded to full parent + siblings from SQLite.
-\item \textbf{Grader} (BGE~\parencite{bge}): cross-encoder scores pairs; top-5 forwarded; else rewrite + retry.
-\item \textbf{Synthesizer} (Gemma-3): generates cited answer via \texttt{Chunk\_Map} $\to$ \texttt{File\_Registry}. Models load/unload on demand for T4 VRAM.
-\end{itemize}
-
-\end{block}
-
-% --------------------------------------------------
-\begin{block}{Results}
-
-Retrieval metrics~\parencite{mitra2025} (paraphrased queries):
-{\small
-\begin{center}
-\begin{tabular}{lccc}
-\toprule
-\textbf{System} & \textbf{P@1} & \textbf{MRR} & \textbf{NDCG@5} \\
-\midrule
-BM25 Baseline & 0.13 & 0.35 & 0.59 \\
-\textbf{MITRA} & \textbf{0.75} & \textbf{0.81} & \textbf{0.88} \\
-\bottomrule
+\heading{Models}
+\begin{tabular}{ll}
+LLM (Router + Synth) & Gemma-3-4b-it (4-bit) \\
+Embedder & Nomic-Embed-v1.5 (768-dim) \\
+Reranker & BGE-Reranker-v2-m3 \\
 \end{tabular}
-\end{center}
-}
+
+\vspace{0.3ex}
+\heading{Infrastructure}
+\begin{tabular}{ll}
+GPU & NVIDIA Tesla T4 (15 GB VRAM) \\
+Vector DB & LanceDB \\
+Relational DB & SQLite \\
+Orchestration & LangGraph \\
+Backend / Frontend & FastAPI / React \\
+\end{tabular}
+
+\vspace{0.3ex}
+\heading{Dataset}
+\begin{itemize}
+\item \textbf{Analysis documents}: physics notes from CMS working groups, stored in databases with web interfaces (LaTeX, HTML sources)
+\item \textbf{Shifter documents}: CMS detector shift procedures, on-call instructions, DQM monitoring guides (HTML)
+\end{itemize}
+
+\heading{Retrieval Config}
+\begin{itemize}
+\item Top-20 candidates from LanceDB, top-5 after reranking
+\item Max 2 query-rewrite retries
+\item Two-pass Map-Reduce keyword enrichment
+\end{itemize}
+
+\end{block}
+
+\end{column}
+
+\separatorcolumn
+
+%% ========== COLUMN 2 (MIDDLE) ==========
+\begin{column}{\colwidth}
+
+% --------------------------------------------------
+\begin{block}{4. Methodology \& Agentic Pipeline}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{storage_diagram.pdf}
+\caption{Hierarchical storage: documents are split into parent sections (SQLite) and child chunks (LanceDB). During retrieval, child vectors are found first, then expanded to full parent context.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{pipeline_diagram.pdf}
+\caption{Query processing pipeline: Router classifies and targets, Retriever searches and expands, Grader scores and filters, Synthesizer generates a cited answer.}
+\end{figure}
 
 \end{block}
 
 % --------------------------------------------------
-\begin{block}{Conclusion \& Future Work}
+\begin{block}{6. Challenges \& Future Work}
 
-MITRA demonstrates feasible on-premise RAG on commodity hardware. LangGraph provides fault-tolerant orchestration; hierarchical storage eliminates cross-analysis contamination. \textbf{Future}: multimodal retrieval, generalisation to legal/biomedical domains, vLLM for throughput.
+\begin{itemize}
+\item Multimodal retrieval over plots, figures, and tables via vision-language models
+\item Generalisation beyond physics to legal, biomedical, and enterprise knowledge bases
+\item Migration to vLLM/llama.cpp for concurrent-user throughput on shared GPU clusters
+\item Handling VRAM constraints when scaling to larger LLMs
+\end{itemize}
+
+\end{block}
+
+\end{column}
+
+\separatorcolumn
+
+%% ========== COLUMN 3 (RIGHT) ==========
+\begin{column}{\colwidth}
+
+% --------------------------------------------------
+\begin{block}{5. Results}
+
+Sample queries and MITRA responses (placeholder answers):
+
+\vspace{0.5ex}
+\heading{Analysis Queries}
+
+\begin{tcolorbox}[colback=gold!5,colframe=gold!70,title={\small\textbf{Comparison}},fonttitle=\bfseries\small,left=3pt,right=3pt]
+\textbf{Q:} Compare signal selection in Analysis A vs B\\
+\textbf{A:} \textit{[Placeholder answer]}
+\end{tcolorbox}
+
+\vspace{0.3ex}
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50,title={\small\textbf{Discovery}},fonttitle=\bfseries\small,left=3pt,right=3pt]
+\textbf{Q:} What analyses study dark matter with mono-jet signatures?\\
+\textbf{A:} \textit{[Placeholder answer]}
+\end{tcolorbox}
+
+\vspace{0.3ex}
+\begin{tcolorbox}[colback=green!3,colframe=green!50!black,title={\small\textbf{Summary}},fonttitle=\bfseries\small,left=3pt,right=3pt]
+\textbf{Q:} Summarize background estimation in Analysis A\\
+\textbf{A:} \textit{[Placeholder answer]}
+\end{tcolorbox}
+
+\vspace{0.5ex}
+\heading{Shifter Queries}
+
+\begin{tcolorbox}[colback=gold!5,colframe=gold!70,title={\small\textbf{Comparison}},fonttitle=\bfseries\small,left=3pt,right=3pt]
+\textbf{Q:} Compare CaloTrigger rate thresholds across runs\\
+\textbf{A:} \textit{[Placeholder answer]}
+\end{tcolorbox}
+
+\vspace{0.3ex}
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50,title={\small\textbf{Discovery}},fonttitle=\bfseries\small,left=3pt,right=3pt]
+\textbf{Q:} What should I do if the CaloTrigger rate is anomalous?\\
+\textbf{A:} \textit{[Placeholder answer]}
+\end{tcolorbox}
+
+\end{block}
+
+% --------------------------------------------------
+\begin{block}{7. Conclusion}
+
+\begin{itemize}
+\item On-premise, privacy-preserving RAG for large physics collaborations is feasible on commodity GPU hardware (Tesla T4).
+\item LangGraph provides fault-tolerant agentic orchestration with SQLite checkpointing for GPU preemption recovery.
+\item Hierarchical parent-child storage eliminates cross-analysis context contamination.
+\item A single deployment serves both physics analysis and operational shift queries.
+\end{itemize}
 
 \end{block}
 
 % --------------------------------------------------
 \begin{block}{References}
-	\vspace{-3ex}{\tiny\printbibliography[heading=none]}
+\vspace{-2ex}{\tiny\printbibliography[heading=none]}
 \end{block}
 
 \end{column}
