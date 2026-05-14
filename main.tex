@@ -1,5 +1,5 @@
 \documentclass[final]{beamer}
-\usepackage[size=a1,orientation=portrait,scale=1.0]{beamerposter}
+\usepackage[size=a1,orientation=portrait,scale=1.35]{beamerposter}
 
 \usetheme{gemini}
 \usecolortheme{seagull}
@@ -18,10 +18,10 @@
 
 \newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
 
-% Title size for scale=1.0
-\setbeamerfont{headline title}{size=\Huge,series=\bfseries}
+% Title size
+\setbeamerfont{headline title}{size=\huge,series=\bfseries}
 
-\logoright{\setlength{\fboxsep}{0pt}\colorbox{charcoal}{\includegraphics[height=10cm]{logos/WSAI_Logo_new.png}}}
+\logoright{\includegraphics[height=10cm]{logos/wsai_logo_nobg.png}}
 \logoleft{\includegraphics[height=8cm]{logos/IIT_Madras_Logo.svg.png}}
 
 \footercontent{
@@ -61,33 +61,37 @@
 % --------------------------------------------------
 \begin{block}{1. Objective / Goal}
 
-Large physics collaborations such as CMS (${\sim}4\,000$ scientists, 200+ working groups) produce vast documentation that remains underutilised because keyword search fails on physics jargon. \textbf{MITRA} provides instant, cited answers to natural-language questions, fully on-premise.
+Large physics collaborations such as CMS (${\sim}4\,000$ scientists, 200+ working groups) produce vast documentation that remains underutilised because keyword search fails on physics jargon~\parencite{mitra2025}. \textbf{MITRA} provides instant, cited answers to natural-language questions using \textbf{LangGraph}~\parencite{langgraph} orchestration with \textbf{LanceDB}~\parencite{lancedb} vector storage, fully on-premise.
 
 \vspace{0.5ex}
-\badge{Single 16 GB GPU} \quad \badge{No Internet Required}\\[0.5ex]
+\badge{Single 16 GB GPU} \quad \badge{No Internet Required}\\[0.3ex]
 \badge{Privacy-Preserving} \quad \badge{Open-Source Models}
 
 \end{block}
+
+\vfill
 
 % --------------------------------------------------
 \begin{block}{2. Overview / Background}
 
 \begin{figure}
 \centering
-\includegraphics[width=1.1\linewidth]{overview.pdf}
-\caption{System overview: data contributors upload documents, MITRA processes and stores them; researchers query with natural language, receiving cited answers.}
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio]{overview.pdf}
+\caption{System overview: data contributors upload documents, MITRA processes and stores them.}
 \end{figure}
 
 \end{block}
+
+\vfill
 
 % --------------------------------------------------
 \begin{block}{3. Experiment Setup}
 
 \heading{Models}
 \begin{tabular}{ll}
-LLM (Router + Synth) & Gemma-3-4b-it (4-bit) \\
-Embedder & Nomic-Embed-v1.5 (768-dim) \\
-Reranker & BGE-Reranker-v2-m3 \\
+LLM (Router + Synth) & Gemma-3-4b-it~\parencite{gemma3} (4-bit) \\
+Embedder & Nomic-Embed-v1.5~\parencite{nomic} (768-dim) \\
+Reranker & BGE-Reranker-v2-m3~\parencite{bge} \\
 \end{tabular}
 
 \vspace{0.3ex}
@@ -128,19 +132,19 @@ Backend / Frontend & FastAPI / React \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1.05\linewidth]{storage_diagram.pdf}
-\caption{Hierarchical storage: documents split into parent sections (SQLite) and child chunks (LanceDB). Retrieval expands child vectors back to full parent context.}
+\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{storage_diagram.pdf}
+\caption{Hierarchical storage: documents split into parent sections (SQLite) and child chunks (LanceDB).}
 \end{figure}
-
-\vspace{1ex}
 
 \begin{figure}
 \centering
-\includegraphics[width=1.05\linewidth]{pipeline_diagram.pdf}
-\caption{Query processing: Router classifies and targets, Retriever searches and expands, Grader scores and filters, Synthesizer generates cited answer.}
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio]{pipeline_diagram.pdf}
+\caption{Query processing: Router classifies, Retriever searches, Grader scores, Synthesizer generates cited answer.}
 \end{figure}
 
 \end{block}
+
+\vfill
 
 % --------------------------------------------------
 \begin{block}{6. Challenges \& Future Work}
@@ -174,13 +178,13 @@ Sample queries and MITRA responses (placeholder answers):
 \textbf{A:} \textit{[Placeholder answer]}
 \end{tcolorbox}
 
-\vspace{0.3ex}
+\vspace{0.5ex}
 \begin{tcolorbox}[colback=blue!3,colframe=blue!50,title={\small\textbf{Discovery}},fonttitle=\bfseries\small,left=3pt,right=3pt]
 \textbf{Q:} What analyses study dark matter with mono-jet signatures?\\
 \textbf{A:} \textit{[Placeholder answer]}
 \end{tcolorbox}
 
-\vspace{0.3ex}
+\vspace{0.5ex}
 \begin{tcolorbox}[colback=green!3,colframe=green!50!black,title={\small\textbf{Summary}},fonttitle=\bfseries\small,left=3pt,right=3pt]
 \textbf{Q:} Summarize background estimation in Analysis A\\
 \textbf{A:} \textit{[Placeholder answer]}
@@ -194,13 +198,15 @@ Sample queries and MITRA responses (placeholder answers):
 \textbf{A:} \textit{[Placeholder answer]}
 \end{tcolorbox}
 
-\vspace{0.3ex}
+\vspace{0.5ex}
 \begin{tcolorbox}[colback=blue!3,colframe=blue!50,title={\small\textbf{Discovery}},fonttitle=\bfseries\small,left=3pt,right=3pt]
 \textbf{Q:} What should I do if the CaloTrigger rate is anomalous?\\
 \textbf{A:} \textit{[Placeholder answer]}
 \end{tcolorbox}
 
 \end{block}
+
+\vfill
 
 % --------------------------------------------------
 \begin{block}{7. Conclusion}
@@ -214,9 +220,11 @@ Sample queries and MITRA responses (placeholder answers):
 
 \end{block}
 
+\vfill
+
 % --------------------------------------------------
 \begin{block}{References}
-\vspace{-2ex}{\tiny\printbibliography[heading=none]}
+{\scriptsize\printbibliography[heading=none]}
 \end{block}
 
 \end{column}
