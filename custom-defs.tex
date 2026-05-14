@@ -194,3 +194,20 @@
 		\beamercolorsinboxes{pink}
 	}
 }{clm}%
+
+%%% Shadow Card Box for poster sections
+\newtcolorbox{shadowcard}{
+  enhanced,
+  colback=white,
+  colframe=charcoal!20,
+  boxrule=0.5pt,
+  arc=4pt,
+  shadow={2pt}{-2pt}{0pt}{black!15},
+  left=6pt,right=6pt,top=4pt,bottom=4pt
+}
+%%% Gold Badge Box for callout pills
+\newtcbox{\badge}[1][gold]{on line,
+  arc=10pt,colback=#1!15!white,colframe=#1!70!black,
+  before upper={\rule[-3pt]{0pt}{10pt}},boxrule=0.8pt,
+  boxsep=0pt,left=8pt,right=8pt,top=2pt,bottom=2pt,
+  fontupper=\bfseries\small}
