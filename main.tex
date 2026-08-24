@@ -18,14 +18,16 @@
 
 \newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
 
-% Title size
-\setbeamerfont{headline title}{size=\huge,series=\bfseries}
+% Title size — 2 lines, always larger than author/institute
+\setbeamerfont{headline title}{size=\Large,series=\bfseries}
+\setbeamerfont{headline author}{size=\normalsize}
+\setbeamerfont{headline institute}{size=\small}
 
-\logoright{\includegraphics[height=10cm]{logos/wsai_logo_nobg.png}}
-\logoleft{\includegraphics[height=8cm]{logos/IIT_Madras_Logo.svg.png}}
+\logoright{\includegraphics[height=7cm]{logos/wsai_logo_nobg.png}}
+\logoleft{\includegraphics[height=6cm]{logos/IIT_Madras_Logo.svg.png}}
 
 \footercontent{
-	WSAI Workshop 2026, IIT Madras \hfill
+	WSAI Annual Research Showcase 2026, IIT Madras \hfill
 	\insertdate \hfill
 	\href{mailto:da25e054@smail.iitm.ac.in}{\texttt{da25e054@smail.iitm.ac.in}}
 }
@@ -37,7 +39,7 @@
 \setlength{\bibparsep}{0pt}
 \renewcommand{\pgfuseimage}[1]{\includegraphics[scale=2.0]{#1}}
 
-\title{MITRA: An Agentic RAG Pipeline with Hierarchical Retrieval for On-Premise Knowledge Access in Physics Collaborations}
+\title{MITRA: An Agentic RAG Pipeline with Hierarchical Retrieval\\for On-Premise Knowledge Access in Physics Collaborations}
 
 \author{S Shriprasad \inst{1} \and Ananyaa S \inst{1} \and Abhishikth Mallampalli \inst{2} \and Patanjali SLPSK \inst{1}}
 
@@ -59,64 +61,60 @@
 \begin{column}{\colwidth}
 
 % --------------------------------------------------
-\begin{block}{1. Objective / Goal}
+\begin{block}{1A. Objective / Goal}
+
+Large organisations hold information in different \textbf{\textcolor{teal}{data silos}} — both \textbf{\textcolor{blue!70!black}{structured}} (documents, images, presentations) and \textbf{\textcolor{orange!80!black}{unstructured}} (emails, chats). Harnessing this information is essential to \textbf{\textcolor{violet}{understand \& make key decisions}}.
+
+\vspace{0.4ex}
+\textbf{\textit{Challenges:}}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{\textit{(a) Access \& Retrieval:}} Information fragmented across incompatible silos — images, text, documents, emails, chat logs.
+\item \textbf{\textit{(b) On-Premise \& Resource-Constrained:}} System must work without internet to preserve \textbf{integrity} of users and organisation.
+\end{itemize}
+
+\end{block}
+
+\vspace{0.3em}
+
+\begin{block}{1B. Case Study: CMS Physics}
 
 Large physics collaborations such as CMS (${\sim}4\,000$ scientists, 200+ working groups) produce vast documentation that remains underutilised because keyword search fails on physics jargon~\parencite{mitra2025}. \textbf{MITRA} provides instant, cited answers to natural-language questions using \textbf{LangGraph}~\parencite{langgraph} orchestration with \textbf{LanceDB}~\parencite{lancedb} vector storage, fully on-premise.
 
-\vspace{0.5ex}
-\badge{Single 16 GB GPU} \quad \badge{No Internet Required}\\[0.3ex]
+\vspace{0.4ex}
+\badge{Single 16 GB GPU} \quad \badge{No Internet Required}\\[0.2ex]
 \badge{Privacy-Preserving} \quad \badge{Open-Source Models}
 
 \end{block}
 
-\vfill
+\vspace{0.3em}
 
 % --------------------------------------------------
 \begin{block}{2. Overview / Background}
 
 \begin{figure}
 \centering
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio]{overview.pdf}
+\includegraphics[width=\linewidth,height=0.50\textheight,keepaspectratio]{images/overview.pdf}
 \caption{System overview: data contributors upload documents, MITRA processes and stores them.}
 \end{figure}
 
 \end{block}
 
-\vfill
+\vspace{0.3em}
 
 % --------------------------------------------------
-\begin{block}{3. Experiment Setup}
+\begin{block}{3. System Configuration}
 
-\heading{Models}
-\begin{tabular}{ll}
-LLM (Router + Synth) & Gemma-3-4b-it~\parencite{gemma3} (4-bit) \\
-Embedder & Nomic-Embed-v1.5~\parencite{nomic} (768-dim) \\
-Reranker & BGE-Reranker-v2-m3~\parencite{bge} \\
+{\footnotesize
+\begin{tabular}{@{}ll@{}}
+\textbf{LLM} & Gemma-3-4b-it (4-bit)~\parencite{gemma3} \\
+\textbf{Embedder} & Nomic-Embed-v1.5 (768-dim)~\parencite{nomic} \\
+\textbf{Reranker} & BGE-Reranker-v2-m3~\parencite{bge} \\
+\textbf{GPU} & Tesla T4 · 15 GB VRAM \\
+\textbf{Storage} & LanceDB + SQLite \\
+\textbf{Stack} & LangGraph · FastAPI · React \\
+\textbf{Retrieval} & Top-20 $\to$ top-5 reranked; 2 retries \\
 \end{tabular}
-
-\vspace{0.3ex}
-\heading{Infrastructure}
-\begin{tabular}{ll}
-GPU & NVIDIA Tesla T4 (15 GB VRAM) \\
-Vector DB & LanceDB \\
-Relational DB & SQLite \\
-Orchestration & LangGraph \\
-Backend / Frontend & FastAPI / React \\
-\end{tabular}
-
-\vspace{0.3ex}
-\heading{Dataset}
-\begin{itemize}
-\item \textbf{Analysis documents}: physics notes from CMS working groups, stored in databases with web interfaces (LaTeX, HTML sources)
-\item \textbf{Shifter documents}: CMS detector shift procedures, on-call instructions, DQM monitoring guides (HTML)
-\end{itemize}
-
-\heading{Retrieval Config}
-\begin{itemize}
-\item Top-20 candidates from LanceDB, top-5 after reranking
-\item Max 2 query-rewrite retries
-\item Two-pass Map-Reduce keyword enrichment
-\end{itemize}
+}
 
 \end{block}
 
@@ -132,29 +130,26 @@ Backend / Frontend & FastAPI / React \\
 
 \begin{figure}
 \centering
-\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{storage_diagram.pdf}
+\includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{images/storage_diagram.pdf}
 \caption{Hierarchical storage: documents split into parent sections (SQLite) and child chunks (LanceDB).}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio]{pipeline_diagram.pdf}
+\includegraphics[width=\linewidth,height=0.21\textheight,keepaspectratio]{images/query_types_diagram.pdf}
+\caption{Three query types: Summary (factual lookup), Discovery (cross-group search), Cross-Analysis (multi-doc comparison).}
+\end{figure}
+
+\vspace{0.3ex}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth,height=0.37\textheight,keepaspectratio]{images/pipeline_diagram.pdf}
 \caption{Query processing: Router classifies, Retriever searches, Grader scores, Synthesizer generates cited answer.}
 \end{figure}
 
-\end{block}
+\vspace{0.3ex}
 
-\vfill
-
-% --------------------------------------------------
-\begin{block}{6. Challenges \& Future Work}
-
-\begin{itemize}
-\item Multimodal retrieval over plots, figures, and tables via vision-language models
-\item Generalisation beyond physics to legal, biomedical, and enterprise knowledge bases
-\item Migration to vLLM/llama.cpp for concurrent-user throughput on shared GPU clusters
-\item Handling VRAM constraints when scaling to larger LLMs
-\end{itemize}
 
 \end{block}
 
@@ -168,55 +163,55 @@ Backend / Frontend & FastAPI / React \\
 % --------------------------------------------------
 \begin{block}{5. Results}
 
-Sample queries and MITRA responses (placeholder answers):
+{\footnotesize Sample MITRA responses on real CMS documents:}
 
-\vspace{0.5ex}
-\heading{Analysis Queries}
+\vspace{0.3ex}
+{\footnotesize\textbf{Analysis Queries}}
 
-\begin{tcolorbox}[colback=gold!5,colframe=gold!70,title={\small\textbf{Comparison}},fonttitle=\bfseries\small,left=3pt,right=3pt]
-\textbf{Q:} Compare signal selection in Analysis A vs B\\
-\textbf{A:} \textit{[Placeholder answer]}
+\begin{tcolorbox}[colback=green!3,colframe=green!50!black,title={\footnotesize\textbf{Summary}},fonttitle=\bfseries\footnotesize,left=3pt,right=3pt,top=2pt,bottom=2pt]
+{\footnotesize\textbf{Q:} What is the mass of Z'?\\
+\textbf{A:} The Z$'$ boson mass ranges 0.3--3\,GeV. The upper bound avoids the charm threshold, above which jet multiplicity increases and negates the narrow-jet signature. \textit{[html\_source.md, analysis\_1/main.md]}}
 \end{tcolorbox}
 
-\vspace{0.5ex}
-\begin{tcolorbox}[colback=blue!3,colframe=blue!50,title={\small\textbf{Discovery}},fonttitle=\bfseries\small,left=3pt,right=3pt]
-\textbf{Q:} What analyses study dark matter with mono-jet signatures?\\
-\textbf{A:} \textit{[Placeholder answer]}
+\vspace{0.3ex}
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50,title={\footnotesize\textbf{Discovery}},fonttitle=\bfseries\footnotesize,left=3pt,right=3pt,top=2pt,bottom=2pt]
+{\footnotesize\textbf{Q:} Strategy to deal with the HEM issue?\\
+\textbf{A:} Apply (1) electron veto in the HEM $\eta$--$\phi$ region, and (2) reject events with $-1.62 < \phi(p_\mathrm{T}^\mathrm{miss}) < -0.62$ if $p_\mathrm{T}^\mathrm{miss} < 470$\,GeV. Also reject monojet events with any jet ($p_\mathrm{T}>30$\,GeV) in the HEM region. \textit{[analysis\_2/main.md]}}
 \end{tcolorbox}
 
-\vspace{0.5ex}
-\begin{tcolorbox}[colback=green!3,colframe=green!50!black,title={\small\textbf{Summary}},fonttitle=\bfseries\small,left=3pt,right=3pt]
-\textbf{Q:} Summarize background estimation in Analysis A\\
-\textbf{A:} \textit{[Placeholder answer]}
+\vspace{0.3ex}
+\begin{tcolorbox}[colback=gold!5,colframe=gold!70,title={\footnotesize\textbf{Cross-Analysis}},fonttitle=\bfseries\footnotesize,left=3pt,right=3pt,top=2pt,bottom=2pt]
+{\footnotesize\textbf{Q:} Monojet vs Z$'$ analysis: which has higher MET?\\
+\textbf{A:} Both require $p_\mathrm{T}^\mathrm{miss} > 250$\,GeV baseline. The monojet analysis has a harder effective cutoff (up to 470\,GeV) in the HEM-affected $\phi$ region of 2018 data. \textit{[analysis\_1, analysis\_2/main.md]}}
 \end{tcolorbox}
 
-\vspace{0.5ex}
-\heading{Shifter Queries}
+\vspace{0.3ex}
+{\footnotesize\textbf{Shifter Queries}}
 
-\begin{tcolorbox}[colback=gold!5,colframe=gold!70,title={\small\textbf{Comparison}},fonttitle=\bfseries\small,left=3pt,right=3pt]
-\textbf{Q:} Compare CaloTrigger rate thresholds across runs\\
-\textbf{A:} \textit{[Placeholder answer]}
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50,title={\footnotesize\textbf{Discovery}},fonttitle=\bfseries\footnotesize,left=3pt,right=3pt,top=2pt,bottom=2pt]
+{\footnotesize\textbf{Q:} What is a CaloL1 link mask?\\
+\textbf{A:} A link mask suppresses problematic CaloL1 input links. Currently ECAL tower (19,68) and HCAL links H[09-12],51 are masked. Generate masks via \texttt{maskTool create --linkmask E10,10 H-20,20}. \textit{[CaloL1OnlineSoftware.md]}}
 \end{tcolorbox}
 
-\vspace{0.5ex}
-\begin{tcolorbox}[colback=blue!3,colframe=blue!50,title={\small\textbf{Discovery}},fonttitle=\bfseries\small,left=3pt,right=3pt]
-\textbf{Q:} What should I do if the CaloTrigger rate is anomalous?\\
-\textbf{A:} \textit{[Placeholder answer]}
+\vspace{0.3ex}
+\begin{tcolorbox}[colback=gold!5,colframe=gold!70,title={\footnotesize\textbf{Cross-Analysis}},fonttitle=\bfseries\footnotesize,left=3pt,right=3pt,top=2pt,bottom=2pt]
+{\footnotesize\textbf{Q:} Run settings vs configuration settings in CaloL1?\\
+\textbf{A:} Run settings (LINK\_MASKS, TOWER\_MASKS, TMT\_CYCLE) change run-to-run. Config keys (ALGO, HW, INFRA) set physics algorithms and hardware — stable over longer periods. \textit{[CaloL1OnlineSoftware.md]}}
 \end{tcolorbox}
 
 \end{block}
 
-\vfill
+\vspace{0.3ex}
 
 % --------------------------------------------------
-\begin{block}{7. Conclusion}
+\begin{block}{6. Conclusion \& Future Work}
 
-\begin{itemize}
-\item On-premise, privacy-preserving RAG for large physics collaborations is feasible on commodity GPU hardware (Tesla T4).
-\item LangGraph provides fault-tolerant agentic orchestration with SQLite checkpointing for GPU preemption recovery.
-\item Hierarchical parent-child storage eliminates cross-analysis context contamination.
-\item A single deployment serves both physics analysis and operational shift queries.
-\end{itemize}
+{\footnotesize\begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{0pt}
+\item \textbf{AI for Law:} Extend MITRA to legal knowledge bases — case law, contracts, jurisdictional Q\&A on-premise.
+\item \textbf{Open-Source (July 2026):} Public release of MITRA codebase, ingestion pipeline, and evaluation benchmarks.
+\item \textbf{Privacy \& Security:} Investigate prompt injection, retrieval poisoning, and membership inference attacks in RAG.
+\item \textbf{Multimodal:} Extend retrieval to figures, plots, and tables via vision-language models.
+\end{itemize}}
 
 \end{block}
 
@@ -224,7 +219,7 @@ Sample queries and MITRA responses (placeholder answers):
 
 % --------------------------------------------------
 \begin{block}{References}
-{\scriptsize\printbibliography[heading=none]}
+{\tiny\setlength{\bibitemsep}{0pt}\setlength{\bibparsep}{0pt}\printbibliography[heading=none]}
 \end{block}
 
 \end{column}

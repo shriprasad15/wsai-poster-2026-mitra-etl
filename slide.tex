@@ -1,0 +1,186 @@
+\documentclass[final]{beamer}
+% A2 landscape — 59.4 × 42 cm; big canvas, clean layout
+\usepackage[size=custom,width=59.4,height=42,scale=1.0]{beamerposter}
+
+\usetheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{setspace}
+
+% ── Palette (light, gold accent) ─────────────────────────────
+\definecolor{pagebg}  {RGB}{252,253,255}   % near-white
+\definecolor{headbg}  {RGB}{255,255,255}
+\definecolor{gold}    {RGB}{155,100,8}     % dark gold for light bg
+\definecolor{rulegold}{RGB}{214,158,46}
+\definecolor{sblue}   {RGB}{29,78,216}
+\definecolor{sgreen}  {RGB}{15,118,68}
+\definecolor{samber}  {RGB}{180,83,9}
+\definecolor{sdim}    {RGB}{107,114,128}
+\definecolor{bodytext}{RGB}{17,24,39}
+\definecolor{cardborder}{RGB}{226,232,240}
+
+% ── Beamer ────────────────────────────────────────────────────
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=pagebg}
+\setbeamercolor{normal text}{fg=bodytext}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+
+% ── Helpers ──────────────────────────────────────────────────
+% Section heading with gold rule
+\newcommand{\msec}[1]{%
+  \vspace{7pt}%
+  {\color{gold}\fontsize{8}{10}\selectfont\bfseries\MakeUppercase{#1}}%
+  \par\vspace{2pt}%
+  {\color{rulegold!40}\rule{\linewidth}{0.6pt}}%
+  \par\vspace{4pt}}
+
+% Dim italic caption
+\newcommand{\dcap}[1]{%
+  {\color{sdim}\fontsize{6.5}{8}\selectfont\itshape #1}\par\vspace{4pt}}
+
+% Bullet item
+\newcommand{\bitem}[2]{%
+  {\color{#1}$\triangleright$}~{\color{bodytext}#2}\par\vspace{2.5pt}}
+
+% ─────────────────────────────────────────────────────────────
+\begin{document}
+\begin{frame}[t]
+
+% ════════════════════════════════════════════════════════════
+% HEADER
+% ════════════════════════════════════════════════════════════
+\noindent
+\begin{tcolorbox}[
+  enhanced, colback=headbg, colframe=rulegold,
+  arc=0pt, boxrule=0pt, bottomrule=1.4pt,
+  left=12pt, right=12pt, top=8pt, bottom=7pt,
+  before skip=0pt, after skip=8pt,
+  width=\textwidth, nobeforeafter, shadow={1pt}{-1pt}{0pt}{cardborder}]
+  \centering
+  {\color{gold}\fontsize{20}{24}\selectfont\bfseries MITRA}\enspace
+  {\color{bodytext}\fontsize{14}{17}\selectfont\bfseries
+    Agentic RAG for On-Premise Knowledge Access in Physics Collaborations}
+  \\[3pt]
+  {\color{sdim}\fontsize{9}{11}\selectfont
+    S~Shriprasad$^{1}$\enspace
+    Ananyaa~S$^{1}$\enspace
+    Abhishikth~Mallampalli$^{2}$\enspace
+    Patanjali~SLPSK$^{1}$
+    \quad{\color{sdim!70}\itshape
+      $^{1}$WSAI, IIT Madras\enspace
+      $^{2}$University of Wisconsin–Madison\enspace
+      · WSAI Annual Research Showcase · May 2026}}
+\end{tcolorbox}
+
+% ════════════════════════════════════════════════════════════
+% BODY — 3 columns
+% ════════════════════════════════════════════════════════════
+\begin{columns}[t, totalwidth=\textwidth]
+
+%% ── COL 1 (24%): Objective + Overview diagram ───────────────
+\begin{column}{0.235\textwidth}
+
+\msec{Objective}
+{\fontsize{8.5}{11}\selectfont\color{bodytext}
+  Large organisations hold knowledge in
+  \textbf{\color{sblue}structured} (documents, images, presentations) and
+  \textbf{\color{samber}unstructured} (emails, chats) \textbf{data silos}.
+  CMS (${\sim}4{,}000$ scientists, 200+ working groups) cannot retrieve
+  physics documentation via keyword search. \textbf{\color{gold}MITRA}
+  delivers instant, \textbf{cited} natural-language answers via LangGraph
+  and LanceDB, fully \textbf{on-premise}.
+  \par\vspace{4pt}
+  {\fontsize{7.5}{9}\selectfont\color{gold}%
+    \textbullet~Single 16\,GB GPU\enspace
+    \textbullet~No Internet\enspace
+    \textbullet~Privacy-Preserving\enspace
+    \textbullet~Open-Source Models}}
+
+\msec{System Overview}
+\dcap{CMS organisation: LHC → shifter groups → analysis groups → MITRA}
+% overview_diagram.pdf: 600×682, ratio 0.88 (portrait)
+% col1 width ≈ 0.235×1686 = 396pt; height = 396/0.88 = 450pt (fits in ~800pt body)
+\includegraphics[width=\linewidth,keepaspectratio]{images/overview_diagram.pdf}
+
+\end{column}
+\hspace{9pt}
+
+%% ── COL 2 (47%): Storage + Pipeline stacked ─────────────────
+\begin{column}{0.464\textwidth}
+
+\msec{Hierarchical Storage Architecture}
+\dcap{Documents → Markdown → Parent sections (SQLite) + Child chunks (LanceDB, 512 tokens, 768-dim)}
+% storage_diagram.pdf: 900×425, ratio 2.12 (landscape)
+% col2 width ≈ 0.464×1686×0.98 = 766pt; height = 766/2.12 = 361pt ✓
+\includegraphics[width=0.98\linewidth,keepaspectratio]{images/storage_diagram.pdf}
+
+\vspace{7pt}
+\msec{Agentic Pipeline (LangGraph)}
+\dcap{Router → Retriever (top-20 ANN) → Grader (BGE reranker, top-5) → Synthesizer (Gemma-3) → Cited answer}
+% pipeline_diagram.pdf: 900×675, ratio 1.33
+% col2 width ≈ 766pt; natural height = 766/1.33 = 576pt
+% cap at 490pt to leave room for section headers + captions
+\includegraphics[width=0.98\linewidth,height=490pt,keepaspectratio]{images/pipeline_diagram.pdf}
+
+\end{column}
+\hspace{9pt}
+
+%% ── COL 3 (25%): Config + Query types + Conclusion + Future ──
+\begin{column}{0.248\textwidth}
+
+\msec{System Configuration}
+\renewcommand{\arraystretch}{1.28}
+{\fontsize{8.5}{10.5}\selectfont
+\begin{tabular}{@{}p{1.8cm}@{\hspace{6pt}}l@{}}
+  {\color{gold}\bfseries LLM}       & {\color{bodytext}Gemma-3-4b-it (4-bit)}      \\
+  {\color{gold}\bfseries Embedder}  & {\color{bodytext}Nomic-Embed-v1.5 (768-dim)} \\
+  {\color{gold}\bfseries Reranker}  & {\color{bodytext}BGE-Reranker-v2-m3}         \\
+  {\color{gold}\bfseries GPU}       & {\color{bodytext}Tesla T4 · 15 GB VRAM}      \\
+  {\color{gold}\bfseries Storage}   & {\color{bodytext}LanceDB + SQLite}           \\
+  {\color{gold}\bfseries Stack}     & {\color{bodytext}LangGraph · FastAPI · React}\\
+  {\color{gold}\bfseries Retrieval} & {\color{bodytext}Top-20 $\to$ top-5; 2 retries}\\
+\end{tabular}}
+
+\msec{Query Types}
+{\fontsize{8.5}{11.5}\selectfont%
+  \textbf{\color{sgreen}Summary} {\color{sdim}— targeted factual lookup}\\[3pt]
+  \textbf{\color{sblue}Discovery} {\color{sdim}— cross-group document search}\\[3pt]
+  \textbf{\color{gold}Cross-Analysis} {\color{sdim}— multi-document comparison}}
+
+\msec{Conclusion}
+{\fontsize{8.5}{11}\selectfont\color{bodytext}
+  MITRA demonstrates that a single 16\,GB GPU is sufficient for a full
+  agentic RAG pipeline — retrieval, reranking, and synthesis — with
+  \textbf{no internet dependency}. Hierarchical parent-child storage
+  eliminates cross-analysis contamination across 200+ CMS groups.
+  LangGraph checkpointing recovers from GPU preemption; one deployment
+  serves both analysis and shifter queries.}
+
+\msec{Future Work}
+{\fontsize{8.5}{11}\selectfont%
+  \bitem{sblue}{\textbf{AI for Law:} Legal KBs — case law, contracts, Q\&A on-premise}
+  \bitem{sgreen}{\textbf{Open-Source (July 2026):} Codebase, pipeline \& eval benchmarks}
+  \bitem{samber}{\textbf{Privacy \& Security:} Prompt injection, retrieval poisoning}
+  \bitem{sdim}{\textbf{Multimodal:} Figures, plots, tables via vision-language models}}
+
+\end{column}
+\end{columns}
+
+% ════════════════════════════════════════════════════════════
+% FOOTER
+% ════════════════════════════════════════════════════════════
+\vfill
+\noindent{\color{rulegold!30}\rule{\textwidth}{0.6pt}}\\[3pt]
+{\centering\color{sdim}\fontsize{7}{9}\selectfont
+  WSAI Annual Research Showcase 2026, IIT Madras\enspace·\enspace
+  May 2026\enspace·\enspace
+  \texttt{da25e054@smail.iitm.ac.in}\par}
+
+\end{frame}
+\end{document}

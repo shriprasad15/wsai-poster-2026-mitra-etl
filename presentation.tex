@@ -1,0 +1,74 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{frametitle}{size=\footnotesize, series=\bfseries}
+
+\definecolor{siloColor}  {HTML}{2C7A7B}
+\definecolor{structColor}{HTML}{2B6CB0}
+\definecolor{unstructColor}{HTML}{DD6B20}
+\definecolor{decisionColor}{HTML}{800080}
+
+\author[Shriprasad et al.]{S~Shriprasad \and Ananyaa~S \and A~Mallampalli \and Patanjali~SLPSK}
+\institute[WSAI, IIT Madras]{Wadhwani School of Data Science and AI, IIT Madras}
+\date{WSAI Showcase · May 2026}
+\title[MITRA]{MITRA: An Agentic RAG Pipeline with Hierarchical Retrieval for On-Premise Knowledge Access in Physics Collaborations}
+
+\begin{document}
+
+\begin{frame}{MITRA: An Agentic RAG Pipeline with Hierarchical Retrieval for On-Premise Knowledge Access in Physics Collaborations}
+
+\begin{columns}[T]
+
+%% ── LEFT: Objective & Case Study Text Column ──
+\begin{column}{0.29\textwidth}
+  \tiny
+  \linespread{1.1}\selectfont
+
+  \textbf{1A. Objective / Goal}\\[2pt]
+  Large organisations hold knowledge in fragmented \textbf{\color{siloColor}data silos} — \textbf{\color{structColor}structured} databases and \textbf{\color{unstructColor}unstructured} files (docs, images, emails, chats). Harnessing this is key to \textbf{\color{decisionColor}making informed decisions}.
+
+  \vspace{4pt}
+  \textbf{Challenges:}\\[2pt]
+  \textbf{(a) Access \& Retrieval:} Information fragmented across incompatible silos.\\[2pt]
+  \textbf{(b) On-Premise:} Must run fully offline to preserve user and organisational \textbf{integrity}.
+
+  \vspace{4pt}
+  \hrule
+  \vspace{4pt}
+
+  \textbf{1B. Case Study: CMS Physics}\\[2pt]
+  CMS (${\sim}4{,}000$ scientists, 200+ working groups) produces vast documentation that keyword search cannot navigate.
+
+  \vspace{4pt}
+  \textbf{MITRA} delivers instant, \textbf{cited} answers to natural-language queries via \textbf{LangGraph} + \textbf{LanceDB}, on a single 16\,GB GPU — \textbf{no internet required}.
+
+\end{column}
+\hfill
+
+%% ── RIGHT: Original 0.68 Width Preserved ──
+\begin{column}{0.68\textwidth}
+  
+  % --- Left Diagram Mini-Page ---
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[height=0.80\textheight, keepaspectratio]{images/overview_diagram.pdf}
+  \end{minipage}
+  \hfill
+  % --- Right Diagram Mini-Page ---
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[height=0.80\textheight, keepaspectratio]{images/pipeline_diagram_final.pdf}
+  \end{minipage}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+\end{document}

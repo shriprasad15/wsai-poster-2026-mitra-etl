@@ -1,226 +1,264 @@
 import React from 'react';
 
-const UserAvatar = ({ color = '#2D3748', size = 48 }: { color?: string; size?: number }) => (
+const UserAvatar = ({ color = '#2D3748', size = 32 }: { color?: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 48 48">
-    <circle cx="24" cy="24" r="23" fill={`${color}12`} stroke={color} strokeWidth="1.5" />
-    <circle cx="24" cy="17" r="8" fill={color} />
+    <circle cx="24" cy="24" r="23" fill={`${color}18`} stroke={color} strokeWidth="1.8" />
+    <circle cx="24" cy="17" r="9" fill={color} />
     <path d="M8,42 Q8,30 24,30 Q40,30 40,42" fill={color} opacity={0.75} />
   </svg>
 );
 
-const DocStack = ({ color = '#D69E2E', size = 26 }: { color?: string; size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 26 26">
-    <rect x="5" y="1" width="18" height="22" rx="2" fill={`${color}25`} stroke={color} strokeWidth="1" />
-    <rect x="3" y="3" width="18" height="22" rx="2" fill="white" stroke={color} strokeWidth="1.2" />
-    <line x1="7" y1="10" x2="17" y2="10" stroke={color} strokeWidth="1" opacity="0.5" />
-    <line x1="7" y1="14" x2="15" y2="14" stroke={color} strokeWidth="1" opacity="0.5" />
-    <line x1="7" y1="18" x2="16" y2="18" stroke={color} strokeWidth="1" opacity="0.5" />
+const ComputerIcon = ({ color = '#065F46', size = 22 }: { color?: string; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28">
+    <rect x="2" y="3" width="24" height="16" rx="2" fill={`${color}18`} stroke={color} strokeWidth="1.5" />
+    <rect x="5" y="5" width="18" height="10" rx="1" fill={`${color}12`} />
+    <line x1="14" y1="19" x2="14" y2="23" stroke={color} strokeWidth="1.5" />
+    <rect x="8" y="23" width="12" height="2.5" rx="1" fill="none" stroke={color} strokeWidth="1.2" />
   </svg>
 );
 
-const DbIcon = ({ color = '#D69E2E', size = 24 }: { color?: string; size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24">
-    <ellipse cx="12" cy="5" rx="9" ry="3.5" fill={`${color}30`} stroke={color} strokeWidth="1.3" />
-    <path d="M3,5 v14 c0,2 4,3.5 9,3.5 s9,-1.5 9,-3.5 v-14" fill="none" stroke={color} strokeWidth="1.3" />
-    <ellipse cx="12" cy="12" rx="9" ry="2.5" fill="none" stroke={color} strokeWidth="0.8" opacity="0.4" />
-  </svg>
-);
+const Arr = ({ x, y, deg, color, size = 10, sw = 2.2 }: { x: number; y: number; deg: number; color: string; size?: number; sw?: number }) => {
+  const s = size;
+  const h = size * 0.55;
+  return (
+    <path d={`M${-s},${-h} L0,0 L${-s},${h}`} fill="none" stroke={color} strokeWidth={sw}
+      strokeLinecap="round" strokeLinejoin="round" transform={`translate(${x},${y}) rotate(${deg})`} />
+  );
+};
 
 const OverviewDiagram = () => {
   return (
-    <svg viewBox="0 0 1110 530" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', fontFamily: "'Inter', 'Segoe UI', sans-serif" }}>
+    <svg viewBox="0 0 537 610" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', fontFamily: "'Inter', 'Segoe UI', sans-serif" }}>
       <defs>
-        <filter id="shadow" x="-3%" y="-3%" width="106%" height="110%">
+        <filter id="sh" x="-3%" y="-3%" width="106%" height="112%">
           <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#000" floodOpacity="0.08" />
         </filter>
-        <filter id="shadowHeavy" x="-3%" y="-3%" width="108%" height="114%">
+        <filter id="shH" x="-3%" y="-3%" width="108%" height="116%">
           <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#000" floodOpacity="0.14" />
         </filter>
-        <filter id="glow">
-          <feGaussianBlur stdDeviation="2.5" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-        <linearGradient id="mitraGrad" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#374151" />
           <stop offset="100%" stopColor="#1F2937" />
         </linearGradient>
-        <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#D69E2E" />
-        </marker>
-        <marker id="arrowDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#2D3748" />
-        </marker>
-        <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#059669" />
-        </marker>
-        <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#2563EB" />
-        </marker>
-        <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#065F46" />
-        </marker>
       </defs>
 
-      {/* ─── Title ─── */}
-      <text x="550" y="38" textAnchor="middle" fontSize="30" fontWeight="800" fill="#1A202C">System Overview</text>
+      {/* ── TITLE ── */}
+      <text x="260" y="22" textAnchor="middle" fontSize="17" fontWeight="800" fill="#1A202C">Physics Organisation Structures (Case Study)</text>
+      <text x="260" y="38" textAnchor="middle" fontSize="11" fill="#64748B">CMS Experiment — 4,000+ scientists, 200+ working groups</text>
 
-      {/* ═══ LEFT SIDE: RESEARCHER (top-left) ═══ */}
-      <g transform="translate(40, 70)">
-        <rect x="0" y="0" width="230" height="105" rx="14" fill="white" stroke="#E2E8F0" strokeWidth="1.5" filter="url(#shadow)" />
-        <g transform="translate(14, 20)"><UserAvatar color="#2D3748" size={56} /></g>
-        <text x="84" y="42" fontSize="18" fontWeight="700" fill="#1A202C">Researcher</text>
-        <text x="84" y="63" fontSize="13" fill="#4A5568">Asks natural-language</text>
-        <text x="84" y="80" fontSize="13" fill="#4A5568">question about physics</text>
+      {/* ══ LHC BOX ══ */}
+      <g transform="translate(150, 48)">
+        <rect x="0" y="0" width="220" height="36" rx="10" fill="#F1F5F9" stroke="#475569" strokeWidth="2" filter="url(#sh)" />
+        <circle cx="22" cy="18" r="7" fill="none" stroke="#475569" strokeWidth="1.5" />
+        <circle cx="30" cy="18" r="7" fill="none" stroke="#475569" strokeWidth="1.5" />
+        <line x1="26" y1="10" x2="26" y2="13" stroke="#475569" strokeWidth="1.2" />
+        <line x1="26" y1="23" x2="26" y2="26" stroke="#475569" strokeWidth="1.2" />
+        <line x1="18" y1="18" x2="21" y2="18" stroke="#475569" strokeWidth="1.2" />
+        <line x1="31" y1="18" x2="34" y2="18" stroke="#475569" strokeWidth="1.2" />
+        <text x="135" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1A202C">Large Hadron Collider (LHC)</text>
+        {/* <text x="140" y="29" textAnchor="middle" fontSize="9" fill="#64748B">~600 TB/day raw collision data</text> */}
       </g>
 
-      {/* ═══ CENTER: MITRA (compact) ═══ */}
-      <g transform="translate(400, 65)">
-        <rect x="0" y="0" width="280" height="185" rx="14" fill="url(#mitraGrad)" stroke="#111827" strokeWidth="1.5" filter="url(#shadowHeavy)" />
-        <rect x="0" y="0" width="280" height="5" rx="3" fill="#D69E2E" />
-        <g transform="translate(16, 16)" filter="url(#glow)">
-          <circle cx="12" cy="12" r="9" fill="#D69E2E20" stroke="#D69E2E" strokeWidth="2" />
-          <line x1="18" y1="18" x2="26" y2="26" stroke="#D69E2E" strokeWidth="2.5" strokeLinecap="round" />
+      {/* LHC → Raw Data box */}
+      <path d="M 260 84 L 260 97" fill="none" stroke="#475569" strokeWidth="2" />
+      <Arr x={260} y={97} deg={90} color="#475569" size={8} sw={2} />
+
+      {/* ══ RAW DATA BOX ══ */}
+      <g transform="translate(145, 102)">
+        <rect x="0" y="0" width="230" height="28" rx="8" fill="#FEF9EC" stroke="#B45309" strokeWidth="1.8" filter="url(#sh)" />
+        <text x="115" y="18" textAnchor="middle" fontSize="11" fontWeight="700" fill="#78350F">Raw Data (Shifters) [10+ years]</text>
+      </g>
+
+      {/* Raw Data box → Shifter outer box */}
+      <path d="M 260 130 L 260 143" fill="none" stroke="#B45309" strokeWidth="2" />
+      <Arr x={260} y={143} deg={90} color="#B45309" size={8} sw={2} />
+
+      {/* ══ SHIFTER OUTER CONTAINER ══ */}
+      <rect x="10" y="148" width="500" height="78" rx="10" fill="#FFFBEB" stroke="#B45309" strokeWidth="1.8" filter="url(#sh)" />
+      <text x="260" y="163" textAnchor="middle" fontSize="10" fontWeight="700" fill="#78350F">Shifter Groups</text>
+
+      {/* Shifter Group 1 */}
+      <g transform="translate(18, 168)">
+        <rect x="0" y="0" width="148" height="52" rx="7" fill="white" stroke="#D69E2E" strokeWidth="1.2" />
+        <g transform="translate(6,8)"><UserAvatar color="#B45309" size={28} /></g>
+        <g transform="translate(34,8)"><UserAvatar color="#B45309" size={28} /></g>
+        <text x="98" y="19" textAnchor="middle" fontSize="10" fontWeight="700" fill="#78350F">Shifter Group 1</text>
+        <text x="98" y="32" textAnchor="middle" fontSize="8" fill="#92400E">CMS Detector Ops</text>
+        <rect x="58" y="39" width="78" height="11" rx="3" fill="#FEF3C7" stroke="#D69E2E" strokeWidth="0.7" />
+        <text x="97" y="48" textAnchor="middle" fontSize="7" fill="#92400E">HTML · PDF · Logs</text>
+      </g>
+
+      {/* Shifter Group 2 */}
+      <g transform="translate(186, 168)">
+        <rect x="0" y="0" width="148" height="52" rx="7" fill="white" stroke="#D69E2E" strokeWidth="1.2" />
+        <g transform="translate(6,8)"><UserAvatar color="#B45309" size={28} /></g>
+        <g transform="translate(34,8)"><UserAvatar color="#B45309" size={28} /></g>
+        <text x="98" y="19" textAnchor="middle" fontSize="10" fontWeight="700" fill="#78350F">Shifter Group 2</text>
+        <text x="98" y="32" textAnchor="middle" fontSize="8" fill="#92400E">DQM Monitoring</text>
+        <rect x="58" y="39" width="78" height="11" rx="3" fill="#FEF3C7" stroke="#D69E2E" strokeWidth="0.7" />
+        <text x="97" y="48" textAnchor="middle" fontSize="7" fill="#92400E">HTML · PDF · Logs</text>
+      </g>
+
+      {/* Shifter Group 3 */}
+      <g transform="translate(354, 168)">
+        <rect x="0" y="0" width="148" height="52" rx="7" fill="white" stroke="#D69E2E" strokeWidth="1.2" />
+        <g transform="translate(6,8)"><UserAvatar color="#B45309" size={28} /></g>
+        <g transform="translate(34,8)"><UserAvatar color="#B45309" size={28} /></g>
+        <text x="98" y="19" textAnchor="middle" fontSize="10" fontWeight="700" fill="#78350F">Shifter Group 3</text>
+        <text x="98" y="32" textAnchor="middle" fontSize="8" fill="#92400E">On-Call Operations</text>
+        <rect x="58" y="39" width="78" height="11" rx="3" fill="#FEF3C7" stroke="#D69E2E" strokeWidth="0.7" />
+        <text x="97" y="48" textAnchor="middle" fontSize="7" fill="#92400E">HTML · PDF · Logs</text>
+      </g>
+
+      {/* ══ SPLIT FROM MIDDLE SHIFTER GROUP 2 ══ */}
+      {/* Down from Shifter Group 2 center (260, 226) */}
+      <path d="M 260 226 L 260 242" fill="none" stroke="#374151" strokeWidth="2" />
+      <circle cx="260" cy="242" r="4" fill="#374151" />
+      {/* Left to Analysis 1 */}
+      <path d="M 260 242 C 260 258, 100 258, 100 272" fill="none" stroke="#1D4ED8" strokeWidth="2" />
+      <Arr x={100} y={272} deg={138} color="#1D4ED8" size={8} sw={2} />
+      {/* Right to Analysis 2 */}
+      <path d="M 260 242 C 260 258, 390 258, 390 272" fill="none" stroke="#047857" strokeWidth="2" />
+      <Arr x={390} y={272} deg={42} color="#047857" size={8} sw={2} />
+
+      {/* ══ ANALYSIS 1 BOX ══ */}
+      <g transform="translate(20, 272)">
+        <rect x="0" y="0" width="170" height="95" rx="10" fill="#EFF6FF" stroke="#1D4ED8" strokeWidth="2" filter="url(#sh)" />
+        <text x="85" y="16" textAnchor="middle" fontSize="12" fontWeight="800" fill="#1E3A5F">Analysis 1 (A1)</text>
+        {/* Two physicist avatars */}
+        <g transform="translate(12, 22)"><UserAvatar color="#1D4ED8" size={32} /></g>
+        <g transform="translate(116, 22)"><UserAvatar color="#1D4ED8" size={32} /></g>
+        <text x="28" y="70" textAnchor="middle" fontSize="8" fill="#374151">Physicist A</text>
+        <text x="132" y="70" textAnchor="middle" fontSize="8" fill="#374151">Physicist B</text>
+        {/* Two-way discussion forum arrow */}
+        <path d="M 48 40 L 113 40" fill="none" stroke="#1D4ED8" strokeWidth="1.5" />
+        <Arr x={113} y={40} deg={0} color="#1D4ED8" size={7} sw={1.8} />
+        <Arr x={48} y={40} deg={180} color="#1D4ED8" size={7} sw={1.8} />
+        {/* Label */}
+        {/* <rect x="50" y="44" width="75" height="12" rx="4" fill="#DBEAFE" /> */}
+        <text x="80" y="54" textAnchor="middle" fontSize="6" fontWeight="600" fill="#1D4ED8">💬 Discussion Forum</text>
+        <text x="85" y="82" textAnchor="middle" fontSize="8" fill="#1D4ED8" fontStyle="italic">Physics Analysis Notes</text>
+      </g>
+
+      {/* ══ ANALYSIS 2 BOX ══ */}
+      <g transform="translate(310, 272)">
+        <rect x="0" y="0" width="190" height="95" rx="10" fill="#ECFDF5" stroke="#047857" strokeWidth="2" filter="url(#sh)" />
+        <text x="95" y="16" textAnchor="middle" fontSize="12" fontWeight="800" fill="#065F46">Analysis 2 (A2)</text>
+        {/* Computer + Avatar left */}
+        <g transform="translate(8, 22)"><ComputerIcon color="#047857" size={22} /></g>
+        <g transform="translate(5, 44)"><UserAvatar color="#047857" size={22} /></g>
+        {/* Computer + Avatar right */}
+        <g transform="translate(155, 22)"><ComputerIcon color="#047857" size={22} /></g>
+        <g transform="translate(158, 44)"><UserAvatar color="#047857" size={22} /></g>
+        {/* Email envelope — big, centered */}
+        <rect x="68" y="26" width="52" height="36" rx="3" fill="#D1FAE5" stroke="#047857" strokeWidth="1.5" />
+        <path d="M68,26 L94,50 L120,26" fill="none" stroke="#047857" strokeWidth="1.5" />
+        {/* Two-way email arrows */}
+        <path d="M 32 38 L 65 38" fill="none" stroke="#047857" strokeWidth="1.5" />
+        <Arr x={65} y={38} deg={0} color="#047857" size={7} sw={1.8} />
+        <Arr x={32} y={38} deg={180} color="#047857" size={7} sw={1.8} />
+        <path d="M 123 38 L 153 38" fill="none" stroke="#047857" strokeWidth="1.5" />
+        <Arr x={153} y={38} deg={0} color="#047857" size={7} sw={1.8} />
+        <Arr x={123} y={38} deg={180} color="#047857" size={7} sw={1.8} />
+        <text x="95" y="74" textAnchor="middle" fontSize="9" fontWeight="600" fill="#065F46">📧 Email Communication</text>
+        <text x="95" y="85" textAnchor="middle" fontSize="7" fill="#065F46" fontStyle="italic">Analysis Results</text>
+      </g>
+
+      {/* ══ DASHED SEPARATOR ══ */}
+      <line x1="15" y1="385" x2="505" y2="385" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="7,4" />
+      {/* <text x="260" y="398" textAnchor="middle" fontSize="12" fontWeight="800" fill="#1A202C">System Overview  How MITRA Helps</text> */}
+
+      {/* ══ DATA COLLECTION BOX (feeds into MITRA) ══ */}
+      {/* 3 arrows converging into a common "Data" box */}
+      {/* Arrow: Shifter data from left org */}
+      <path d="M 260 245 L 260 410" fill="none" stroke="#B45309" strokeWidth="1.8" strokeDasharray="4,2" />
+      <Arr x={260} y={400} deg={90} color="#B45309" size={7} sw={1.8} />
+      {/* Arrow: A1 data from center-left */}
+      <path d="M 100 370 L 200 420 L 185 420" fill="none" stroke="#1D4ED8" strokeWidth="1.8" strokeDasharray="4,2" />
+      <Arr x={186} y={414} deg={39} color="#1D4ED8" size={7} sw={1.8} />
+      {/* Arrow: A2 data from right */}
+      <path d="M 410 367 L 280 430" fill="none" stroke="#047857" strokeWidth="1.8" strokeDasharray="4,2" />
+      <Arr x={318} y={412} deg={146} color="#047857" size={7} sw={1.8} />
+
+      {/* Data ingestion sub-box */}
+      <g transform="translate(188, 402)">
+        <rect x="0" y="0" width="128" height="40" rx="8" fill="#F8FAFC" stroke="#475569" strokeWidth="1.5" filter="url(#sh)" />
+        <rect x="4" y="6" width="36" height="28" rx="4" fill="#FFFBEB" stroke="#B45309" strokeWidth="1" />
+        <text x="22" y="16" textAnchor="middle" fontSize="7" fontWeight="700" fill="#78350F">Shifter</text>
+        <text x="22" y="26" textAnchor="middle" fontSize="6" fill="#92400E">Data</text>
+        <rect x="46" y="6" width="36" height="28" rx="4" fill="#EFF6FF" stroke="#1D4ED8" strokeWidth="1" />
+        <text x="64" y="16" textAnchor="middle" fontSize="7" fontWeight="700" fill="#1E3A5F">A1</text>
+        <text x="64" y="26" textAnchor="middle" fontSize="6" fill="#1D4ED8">Data</text>
+        <rect x="88" y="6" width="36" height="28" rx="4" fill="#ECFDF5" stroke="#047857" strokeWidth="1" />
+        <text x="106" y="16" textAnchor="middle" fontSize="7" fontWeight="700" fill="#065F46">A2</text>
+        <text x="106" y="26" textAnchor="middle" fontSize="6" fill="#047857">Data</text>
+      </g>
+
+      {/* Single arrow from data box down to MITRA top */}
+      <path d="M 252 442 L 252 472" fill="none" stroke="#374151" strokeWidth="2.5" />
+      <Arr x={252} y={472} deg={90} color="#374151" size={10} sw={2.5} />
+      <text x="258" y="460" fontSize="9" fill="#374151" fontWeight="600">Indexed Data</text>
+
+      {/* ══ RESEARCHER BOX (left of MITRA) ══ */}
+      <g transform="translate(12, 500)">
+        <rect x="-10" y="0" width="145" height="65" rx="10" fill="white" stroke="#E2E8F0" strokeWidth="1.5" filter="url(#sh)" />
+        <g transform="translate(-5, 10)"><UserAvatar color="#2D3748" size={36} /></g>
+        <text x="75" y="24" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1A202C">Researcher</text>
+        <rect x="40" y="30" width="86" height="28" rx="5" fill="#F5F3FF" stroke="#6D28D9" strokeWidth="1" />
+        <text x="75" y="43" textAnchor="middle" fontSize="8" fill="#1A202C" fontStyle="italic">"What is Z' boson</text>
+        <text x="80" y="53" textAnchor="middle" fontSize="8" fill="#1A202C" fontStyle="italic">mass?" (Summary)</text>
+      </g>
+
+      {/* Query arrow → MITRA left side */}
+      <path d="M 150 540 L 175 540" fill="none" stroke="#374151" strokeWidth="2.5" />
+      <Arr x={178} y={540} deg={0} color="#374151" size={10} sw={2.5} />
+      <text x="162" y="526" textAnchor="middle" fontSize="9" fontWeight="700" fill="#374151">Query</text>
+
+      {/* ══ MITRA BOX ══ */}
+      <g transform="translate(186, 478)">
+        <rect x="-5" y="0" width="160" height="130" rx="12" fill="url(#mg)" stroke="#111827" strokeWidth="1.5" filter="url(#shH)" />
+        {/* <rect x="0" y="0" width="" height="4" rx="2" fill="#D69E2E" /> */}
+        <g transform="translate(10, 10)">
+          <polygon points="10,1 18,1 23,10 18,19 10,19 5,10" fill="#D69E2E" opacity="0.2" stroke="#D69E2E" strokeWidth="1.3" />
+          <circle cx="10" cy="6" r="1.5" fill="#D69E2E" opacity="0.7" />
+          <circle cx="16" cy="6" r="1.5" fill="#D69E2E" opacity="0.7" />
+          <circle cx="13" cy="13" r="2" fill="#D69E2E" />
         </g>
-        <text x="52" y="34" fontSize="24" fontWeight="800" fill="#FFF">MITRA</text>
-        <text x="16" y="62" fontSize="13" fill="#D1D5DB">Documents parsed, converted to</text>
-        <text x="16" y="79" fontSize="13" fill="#D1D5DB">Markdown, tagged, and stored in a</text>
-        <text x="16" y="96" fontSize="13" fill="#D1D5DB">hierarchical two-store DB system.</text>
-        <rect x="16" y="110" width="248" height="24" rx="5" fill="#1F293780" />
-        <text x="140" y="126" textAnchor="middle" fontSize="10" fill="#9CA3AF" fontFamily="monospace">LaTeX/HTML → Markdown → Tagged → DB</text>
-        <g transform="translate(45, 145)">
-          <DbIcon color="#D69E2E" size={20} />
-          <text x="24" y="14" fontSize="11" fill="#D1D5DB" fontWeight="600">SQLite</text>
+        <text x="40" y="22" fontSize="17" fontWeight="800" fill="#FFF">MITRA</text>
+        <text x="40" y="34" fontSize="7.5" fontWeight="700" fill="#D69E2E" letterSpacing="1">AGENTIC RAG</text>
+        <text x="74" y="50" textAnchor="middle" fontSize="9" fill="#9CA3AF">Retrieval · Reranking</text>
+        <text x="74" y="62" textAnchor="middle" fontSize="9" fill="#9CA3AF">Synthesis · On-Premise</text>
+        <g transform="translate(8, 70)">
+          <rect x="0" y="0" width="62" height="20" rx="4" fill="#1F2937" stroke="#D69E2E" strokeWidth="1" />
+          <polygon points="6,10 10,7 10,13" fill="#D69E2E" opacity="0.85" />
+          <text x="38" y="14" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FCD34D">Router</text>
+          <rect x="70" y="0" width="68" height="20" rx="4" fill="#1F2937" stroke="#3B82F6" strokeWidth="1" />
+          <circle cx="78" cy="9" r="3" fill="none" stroke="#93C5FD" strokeWidth="1.2" />
+          <line x1="80" y1="11" x2="82" y2="13" stroke="#93C5FD" strokeWidth="1.2" />
+          <text x="108" y="14" textAnchor="middle" fontSize="9" fontWeight="700" fill="#93C5FD">Retriever</text>
+          <rect x="0" y="26" width="62" height="20" rx="4" fill="#1F2937" stroke="#D69E2E" strokeWidth="1" />
+          <text x="31" y="40" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FCD34D">Grader</text>
+          <rect x="70" y="26" width="68" height="20" rx="4" fill="#1F2937" stroke="#059669" strokeWidth="1" />
+          <text x="108" y="40" textAnchor="middle" fontSize="9" fontWeight="700" fill="#6EE7B7">Synthesizer</text>
         </g>
-        <g transform="translate(155, 145)">
-          <DbIcon color="#D69E2E" size={20} />
-          <text x="24" y="14" fontSize="11" fill="#D1D5DB" fontWeight="600">LanceDB</text>
-        </g>
+        <rect x="8" y="118" width="132" height="7" rx="3" fill="#111827" />
+        <text x="74" y="124" textAnchor="middle" fontSize="6.5" fill="#FCD34D" fontFamily="monospace">LangGraph · LanceDB · Gemma-3</text>
       </g>
 
-      {/* ═══ RIGHT SIDE: DATA CONTRIBUTORS ═══ */}
-      <g transform="translate(750, 50)">
-        <rect x="0" y="0" width="340" height="400" rx="12" fill="#FFFDF7" stroke="#E5C07B" strokeWidth="1.5" filter="url(#shadow)" />
-        <text x="20" y="28" fontSize="18" fontWeight="700" fill="#92400E">Data Contributors</text>
+      {/* Answer arrow → Response box (right of MITRA) */}
+      <path d="M 350 543 L 380 543" fill="none" stroke="#047857" strokeWidth="2.5" />
+      <Arr x={380} y={543} deg={0} color="#047857" size={10} sw={2.5} />
+      <text x="365" y="530" textAnchor="middle" fontSize="9" fontWeight="700" fill="#047857">Answer</text>
 
-        {[
-          { y: 42, label: 'Analysis Group 1', color: '#B7791F', stroke: '#E5C07B' },
-          { y: 112, label: 'Analysis Group 2', color: '#B7791F', stroke: '#E5C07B' },
-          { y: 182, label: 'Analysis Group 3 ...', color: '#B7791F', stroke: '#E5C07B' },
-          { y: 260, label: 'Shifter / Operator', color: '#2563EB', stroke: '#3B82F6' },
-          { y: 330, label: 'Engineer', color: '#059669', stroke: '#059669' },
-        ].map((item, i) => (
-          <g key={i} transform={`translate(12, ${item.y})`}>
-            <rect x="0" y="0" width="316" height="60" rx="10" fill="white" stroke={item.stroke} strokeWidth="1.3" filter="url(#shadow)" />
-            <g transform="translate(10, 6)"><UserAvatar color={item.color} size={44} /></g>
-            <text x="64" y="24" fontSize="14" fontWeight="700" fill="#1A202C">{item.label}</text>
-            {/* LaTeX and Markdown logos inline */}
-            {i < 3 && (
-              <g transform="translate(64, 32)">
-                {/* LaTeX-style logo */}
-                <rect x="0" y="0" width="38" height="16" rx="3" fill="#E8E8E8" stroke="#888" strokeWidth="0.5" />
-                <text x="19" y="12" textAnchor="middle" fontSize="8" fontWeight="700" fill="#333" fontFamily="serif">LaTeX</text>
-                {/* HTML logo */}
-                <rect x="44" y="0" width="38" height="16" rx="3" fill="#E44D26" stroke="#C53D1B" strokeWidth="0.5" />
-                <text x="63" y="12" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFF">HTML</text>
-                {/* Markdown logo */}
-                <rect x="88" y="0" width="28" height="16" rx="3" fill="#083FA1" stroke="#062D75" strokeWidth="0.5" />
-                <text x="102" y="12" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FFF">MD</text>
-              </g>
-            )}
-            {i === 3 && (
-              <g transform="translate(64, 32)">
-                <rect x="0" y="0" width="38" height="16" rx="3" fill="#E44D26" stroke="#C53D1B" strokeWidth="0.5" />
-                <text x="19" y="12" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFF">HTML</text>
-                <rect x="44" y="0" width="28" height="16" rx="3" fill="#083FA1" stroke="#062D75" strokeWidth="0.5" />
-                <text x="58" y="12" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FFF">MD</text>
-              </g>
-            )}
-            {i === 4 && (
-              <g transform="translate(64, 32)">
-                <rect x="0" y="0" width="38" height="16" rx="3" fill="#E44D26" stroke="#C53D1B" strokeWidth="0.5" />
-                <text x="19" y="12" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFF">HTML</text>
-                <rect x="44" y="0" width="28" height="16" rx="3" fill="#083FA1" stroke="#062D75" strokeWidth="0.5" />
-                <text x="58" y="12" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FFF">MD</text>
-              </g>
-            )}
-          </g>
-        ))}
+      {/* ══ RESPONSE BOX (right of MITRA) ══ */}
+      <g transform="translate(392, 510)">
+        <rect x="0" y="0" width="142" height="65" rx="10" fill="#ECFDF5" stroke="#047857" strokeWidth="1.8" filter="url(#sh)" />
+        <text x="71" y="15" textAnchor="middle" fontSize="10" fontWeight="700" fill="#065F46">Cited Answer</text>
+        <rect x="6" y="20" width="130" height="38" rx="5" fill="white" stroke="#BBF7D0" strokeWidth="1" />
+        <text x="71" y="33" textAnchor="middle" fontSize="8" fill="#1A202C" fontStyle="italic">"Z' boson mass is</text>
+        <text x="71" y="44" textAnchor="middle" fontSize="8" fill="#1A202C" fontStyle="italic">0.3–3 GeV (GeV scale)"</text>
+        <text x="71" y="54" textAnchor="middle" fontSize="7" fill="#047857">[analysis_1/main.md §Intro]</text>
       </g>
-
-      {/* ─── Arrows: Contributors → MITRA (curved, flowing) ─── */}
-      <path d="M 750 122 C 720 122 710 117 690 115" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
-      <path d="M 750 192 C 720 185 710 160 690 150" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
-      <path d="M 750 262 C 715 255 710 200 690 185" fill="none" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
-      <path d="M 750 340 C 710 330 705 230 690 210" fill="none" stroke="#2563EB" strokeWidth="2" markerEnd="url(#arrowBlue)" />
-      <path d="M 750 410 C 710 395 705 255 690 235" fill="none" stroke="#059669" strokeWidth="2" markerEnd="url(#arrowGreen)" />
-
-      {/* ─── Arrows: User ↔ MITRA ─── */}
-      <path d="M 270 115 C 320 110 360 110 395 110" fill="none" stroke="#2D3748" strokeWidth="2.5" markerEnd="url(#arrowDark)" />
-      <text x="310" y="100" fontSize="14" fontWeight="700" fill="#2D3748">Query</text>
-
-      <path d="M 400 155 C 360 160 310 155 270 150" fill="none" stroke="#059669" strokeWidth="2.5" strokeDasharray="7,4" markerEnd="url(#arrowGreen)" />
-      <text x="305" y="175" fontSize="14" fontWeight="700" fill="#059669">Cited Answer</text>
-
-      {/* ═══ BELOW USER: QUERY CLASSIFICATION ═══ */}
-      <line x1="150" y1="177" x2="150" y2="210" stroke="#2D3748" strokeWidth="1.5" markerEnd="url(#arrowDark)" />
-      <text x="190" y="232" textAnchor="middle" fontSize="17" fontWeight="700" fill="#1A202C">Query Classification</text>
-
-      {/* Mode pills side by side (distinct colors from query types) */}
-      <rect x="55" y="248" width="128" height="32" rx="16" fill="#F3E8FF" stroke="#7C3AED" strokeWidth="2" filter="url(#shadow)" />
-      <text x="119" y="269" textAnchor="middle" fontSize="13" fontWeight="700" fill="#5B21B6">Analysis Mode</text>
-
-      <rect x="198" y="248" width="128" height="32" rx="16" fill="#FDE8E8" stroke="#E11D48" strokeWidth="2" filter="url(#shadow)" />
-      <text x="262" y="269" textAnchor="middle" fontSize="13" fontWeight="700" fill="#9F1239">Shifter Mode</text>
-
-      {/* Both modes apply to all 3 types — show with a clean horizontal line + 3 vertical drops */}
-      <line x1="55" y1="295" x2="326" y2="295" stroke="#4A5568" strokeWidth="2" />
-      {/* Vertical connectors from modes down to the line */}
-      <line x1="119" y1="282" x2="119" y2="295" stroke="#7C3AED" strokeWidth="2" />
-      <line x1="262" y1="282" x2="262" y2="295" stroke="#E11D48" strokeWidth="2" />
-      {/* Three drops from the line to each card */}
-      <line x1="110" y1="295" x2="110" y2="320" stroke="#D69E2E" strokeWidth="2" markerEnd="url(#arrowGold)" />
-      <line x1="340" y1="295" x2="340" y2="320" stroke="#2563EB" strokeWidth="2" markerEnd="url(#arrowBlue)" />
-      <line x1="570" y1="295" x2="570" y2="320" stroke="#065F46" strokeWidth="2" markerEnd="url(#arrowTeal)" />
-      {/* Extend the horizontal line to reach Summary card */}
-      <line x1="326" y1="295" x2="570" y2="295" stroke="#4A5568" strokeWidth="2" />
-
-      {/* ═══ QUERY TYPE CARDS ═══ */}
-      {/* Comparison */}
-      <g transform="translate(20, 320)">
-        <rect x="0" y="0" width="215" height="110" rx="10" fill="white" stroke="#D69E2E" strokeWidth="2" filter="url(#shadow)" />
-        <rect x="12" y="12" width="115" height="24" rx="12" fill="#FEF3C7" stroke="#D69E2E" strokeWidth="1.2" />
-        <text x="69" y="29" textAnchor="middle" fontSize="12" fontWeight="700" fill="#78350F">COMPARISON</text>
-        <text x="14" y="58" fontSize="13" fill="#374151" fontStyle="italic">"Compare signal selection</text>
-        <text x="14" y="76" fontSize="13" fill="#374151" fontStyle="italic">in Analysis A vs B"</text>
-      </g>
-
-      {/* Discovery */}
-      <g transform="translate(250, 320)">
-        <rect x="0" y="0" width="215" height="110" rx="10" fill="white" stroke="#3B82F6" strokeWidth="2" filter="url(#shadow)" />
-        <rect x="12" y="12" width="100" height="24" rx="12" fill="#DBEAFE" stroke="#3B82F6" strokeWidth="1.2" />
-        <text x="62" y="29" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1E3A5F">DISCOVERY</text>
-        <text x="14" y="58" fontSize="13" fill="#374151" fontStyle="italic">"What analyses study dark</text>
-        <text x="14" y="76" fontSize="13" fill="#374151" fontStyle="italic">matter with mono-jet</text>
-        <text x="14" y="94" fontSize="13" fill="#374151" fontStyle="italic">signatures?"</text>
-      </g>
-
-      {/* Summary */}
-      <g transform="translate(480, 320)">
-        <rect x="0" y="0" width="215" height="110" rx="10" fill="white" stroke="#059669" strokeWidth="2" filter="url(#shadow)" />
-        <rect x="12" y="12" width="95" height="24" rx="12" fill="#D1FAE5" stroke="#059669" strokeWidth="1.2" />
-        <text x="59" y="29" textAnchor="middle" fontSize="12" fontWeight="700" fill="#065F46">SUMMARY</text>
-        <text x="14" y="58" fontSize="13" fill="#374151" fontStyle="italic">"Summarize background</text>
-        <text x="14" y="76" fontSize="13" fill="#374151" fontStyle="italic">estimation in Analysis A"</text>
-      </g>
-
-      {/* ═══ DATASET INFO ═══ */}
-      <g transform="translate(20, 455)">
-        <rect x="0" y="0" width="670" height="56" rx="8" fill="#FFFDF7" stroke="#E5C07B" strokeWidth="1" strokeDasharray="5,3" />
-        <text x="14" y="20" fontSize="12" fill="#78350F"><tspan fontWeight="700">Analysis docs: </tspan>physics notes from CMS working groups, stored in databases with web interfaces (LaTeX, HTML)</text>
-        <text x="14" y="42" fontSize="12" fill="#1E3A5F"><tspan fontWeight="700">Shifter docs: </tspan>CMS detector shift procedures, on-call instructions, DQM monitoring guides</text>
-      </g>
-
-      {/* Footer removed */}
     </svg>
   );
 };

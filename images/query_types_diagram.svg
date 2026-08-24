@@ -1,0 +1,43 @@
+<svg viewBox="0 0 540 152" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', 'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <filter id="qsh" x="-5%" y="-8%" width="110%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.09" />
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="270" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1A202C">Query Types Supported by MITRA</text>
+
+  <!-- SUMMARY (green) -->
+  <rect x="5" y="24" width="170" height="122" rx="9" fill="#ECFDF5" stroke="#047857" stroke-width="1.8" filter="url(#qsh)" />
+  <path d="M5,33 Q5,24 14,24 H166 Q175,24 175,33 V50 H5 Z" fill="#047857" />
+  <text x="90" y="41" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">SUMMARY</text>
+  <text x="90" y="68" text-anchor="middle" font-size="9.5" fill="#374151" font-style="italic">"What is the Z' boson</text>
+  <text x="90" y="81" text-anchor="middle" font-size="9.5" fill="#374151" font-style="italic">mass range?"</text>
+  <line x1="18" y1="92" x2="162" y2="92" stroke="#BBF7D0" stroke-width="1" />
+  <text x="90" y="106" text-anchor="middle" font-size="9" fill="#065F46">Targeted factual lookup</text>
+  <text x="90" y="119" text-anchor="middle" font-size="8.5" fill="#047857">Single-doc · cited</text>
+  <text x="90" y="134" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">mass, threshold, cuts</text>
+
+  <!-- DISCOVERY (blue) -->
+  <rect x="184" y="24" width="170" height="122" rx="9" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" filter="url(#qsh)" />
+  <path d="M184,33 Q184,24 193,24 H345 Q354,24 354,33 V50 H184 Z" fill="#1D4ED8" />
+  <text x="269" y="41" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">DISCOVERY</text>
+  <text x="269" y="68" text-anchor="middle" font-size="9.5" fill="#374151" font-style="italic">"Which analyses study</text>
+  <text x="269" y="81" text-anchor="middle" font-size="9.5" fill="#374151" font-style="italic">dark matter?"</text>
+  <line x1="197" y1="92" x2="341" y2="92" stroke="#BFDBFE" stroke-width="1" />
+  <text x="269" y="106" text-anchor="middle" font-size="9" fill="#1E3A5F">Cross-group search</text>
+  <text x="269" y="119" text-anchor="middle" font-size="8.5" fill="#1D4ED8">Multi-doc · ranked</text>
+  <text x="269" y="134" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">topics, lists, surveys</text>
+
+  <!-- CROSS-ANALYSIS (gold) -->
+  <rect x="363" y="24" width="172" height="122" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8" filter="url(#qsh)" />
+  <path d="M363,33 Q363,24 372,24 H526 Q535,24 535,33 V50 H363 Z" fill="#B45309" />
+  <text x="449" y="41" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">CROSS-ANALYSIS</text>
+  <text x="449" y="68" text-anchor="middle" font-size="9.5" fill="#374151" font-style="italic">"Compare MET thresholds:</text>
+  <text x="449" y="81" text-anchor="middle" font-size="9.5" fill="#374151" font-style="italic">monojet vs Z' analysis"</text>
+  <line x1="376" y1="92" x2="522" y2="92" stroke="#FDE68A" stroke-width="1" />
+  <text x="449" y="106" text-anchor="middle" font-size="9" fill="#92400E">Multi-analysis compare</text>
+  <text x="449" y="119" text-anchor="middle" font-size="8.5" fill="#B45309">MapReduce synthesis</text>
+  <text x="449" y="134" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">A1 vs A2 differences</text>
+</svg>

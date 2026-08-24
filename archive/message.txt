@@ -1,0 +1,90 @@
+ Analysis Mode Questions
+  
+  Q1: What is the mass of Z'? (Summary)
+
+  ▎ The model proposes to search for dark matter by focusing on an Abelian dark matter sector that includes a dark Z′ boson with a mass at the GeV-scale [1]. In this simplified model, the Z′ is a light boson with mass in the range 
+  ▎ of 0.3 to 3 GeV [1]. The mass is kept below 3 GeV to avoid crossing the charm threshold, beyond which jet multiplicity increases and negates the characteristic narrow jet signature [2]. Studies were performed where the Z′ mass 
+  ▎ was varied from 0.3 GeV to 1 GeV and up to 3 GeV, yielding similar topological signatures [1].
+
+  Sources
+  - [1] html_source.md — Review-6 (Celso Martinez Rivero): (Para 0–13)
+  - [2] analysis_1/polished_doc/main.md — Section: Introduction (Para 3–4)
+  - [3] html_source.md — Review-1 (Albert De Rock): (Para 3–4)
+
+  ---
+  Q2: Give me a strategy to deal with the HEM issue (Discovery)
+  
+  ▎ The HEM (HCAL Endcap Minus) issue refers to a submodule of the HCAL that was not functioning during a large part of the 2018 data-taking period. No HCAL deposits were recorded in the region −3.0 < η < −1.3 and −1.57 < φ < −0.87
+  ▎  for the affected portion of the dataset [1]. This has two consequences: (1) affected jets are reconstructed as fake isolated electrons due to missing HCAL deposits used in electron/jet discrimination, and (2) jet energies in 
+  ▎ the region are miscalibrated, causing anomalous missing transverse momentum [1].
+
+  ▎ To mitigate the HEM effect, two selection criteria are applied for the 2018 dataset [1]:
+  ▎ 1. Electron veto in the HEM region: Events where an electron is found in the HEM η–φ range are excluded from the single-electron control region.
+  ▎ 2. φ(p_T^miss) rejection: Events with −1.62 < φ(p_T^miss) < −0.62 are rejected from the signal region if they have p_T^miss < 470 GeV.
+
+  ▎ Additionally, for the monojet category, events where any jet with p_T > 30 GeV falls in the HEM η–φ region are rejected from the 2018 analysis [2]. The 470 GeV threshold is the boundary of the optimal signal region binning just
+  ▎  above the contamination region [2].
+
+  Sources
+  - [1] analysis_2/detailed_doc/main.md — Section: HEM effect (Para 0–6)
+  - [2] analysis_2/polished_doc/main.md — Section: Event selection (Para 5)
+  - [3] analysis_2/html_source.md — Pre-FR Comments: HEM mitigation (Para 0–3)
+
+  ---
+  Q3: Between the mono-jet analysis and the Z' analysis, which one has a higher MET? (Cross-Analysis)
+  
+  ▎ Both analyses apply a missing transverse momentum (p_T^miss / hadronic recoil) threshold of > 250 GeV as a baseline requirement on the signal region [1][2]. The trigger threshold for both is 120 GeV at the HLT level [1][2].
+
+  ▎ However, the monojet analysis (analysis_2) applies the cut as p_T^miss > 250 GeV directly on the missing momentum vector [2], while the Z' narrow-jet analysis (analysis_1) applies it as a hadronic recoil > 250 GeV (the recoil 
+  ▎ being the PF p_T^miss, also called the recoil in that paper) [1]. The monojet analysis additionally has events where the HEM mitigation raises an effective threshold to p_T^miss < 470 GeV for the φ-based veto region [2].
+
+  ▎ In practice, both analyses require the same nominal 250 GeV threshold; neither analysis has a universally higher MET requirement than the other. However, the monojet analysis has a harder effective cutoff in the HEM-affected φ 
+  ▎ region of the 2018 dataset (up to 470 GeV), making its effective MET slightly higher in that kinematic region [2].
+
+  Sources
+  - [1] analysis_1/polished_doc/main.md — Section: Event selection (Para 1–2)
+  - [2] analysis_2/polished_doc/main.md — Section: Event selection (Para 2)
+  - [3] analysis_2/detailed_doc/main.md — Table: Common SR selection requirements
+
+  ---
+  Shifter Mode Questions
+  
+  Q4: What is a CaloL1 link mask? (Discovery)
+
+  ▎ A link mask is used to mask problematic input links in the CaloL1 trigger system [1]. LINK_MASKS is one of the run settings keys that controls parameters expected to change between runs with nontrivial frequency [1].
+
+  ▎ Currently, the ECAL link containing the tower at (iEta, iPhi) = (19, 68) is masked [2]. The HCAL links containing towers at (H[09-12], 51) and (H-2, 44) are also masked [2]. A temporary issue with the HCAL link CTP7_Phi7 
+  ▎ Neg_HCAL_LINK_[09-12] was fixed on 17/10/2022 [2].
+
+  ▎ You can generate link mask XML files using the maskTool script from the uwShiftTools repository [3]. For example, to mask the ECAL link at (iEta, iPhi)=(10,10) and the HCAL link at (-20,20):
+  ▎ ./maskTool create --linkmask E10,10 H-20,20
+  ▎ Before masking a link, you should insist that it be done by the ECAL/HCAL DOC and only proceed with a CaloL1-side mask if it is the only way to prevent downtime during stable beams [3].
+
+  Sources
+  - [1] CaloL1OnlineSoftware.md — Structure (Para 2–3)
+  - [2] CaloLayer1Operations.md — 11. Masking History and Current Status (Para 0–3)
+  - [3] CaloL1OnlineSoftware.md — How to mask a link (Para 0–6)
+
+  ---
+  Q5: What are the differences between CaloL1 run settings and configuration settings? (Cross-Analysis)
+  
+  ▎ CaloL1 settings and configurations are specified in the online database and are accessed through the L1 Configuration Editor. There are two distinct keys that control system parameters [1]:
+
+  ▎ Run settings keys control parameters that are expected to change between runs with nontrivial frequency. These include [1]:
+  ▎ - LINK_MASKS — used to mask problematic input links
+  ▎ - MONITOR_SETTINGS — specifies conditions under which parts of the system should not be monitored (e.g., don't monitor link status before links are aligned)
+  ▎ - TMT_CYCLE_CONFIG — specifies which CaloL2 node is redundant, to route around downstream problems
+  ▎ - TOWER_MASKS — used to mask problematic calorimeter towers
+
+  ▎ Configuration keys (called "CaloL1 keys" in the editor) set more fundamental parameters that change less frequently. These include [1]:
+  ▎ - ALGO — specifies physics algorithm parameters, primarily tower calibrations
+  ▎ - HW — describes hardware and should never change unless the hardware changes
+  ▎ - INFRA — sets fundamental system parameters like alignment BX and how often to verify calibration LUTs
+
+  ▎ In summary: run settings govern operational/masking parameters that may need updating run-to-run, while configuration keys govern the physics algorithms and hardware description that are stable over longer periods [1].
+
+  Sources
+  - [1] CaloL1OnlineSoftware.md — Configuration parameters and settings: Structure (Para 0–5)
+  - [2] CaloLayer1Operations.md — Masking History and Current Status (Para 0–3)
+  - [3] CaloL1OnlineSoftware.md — How to mask a link (Para 0–3)
+

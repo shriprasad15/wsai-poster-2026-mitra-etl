@@ -1,0 +1,132 @@
+
+% ════════ HEADER ═════════════════════════════════════════════
+\noindent
+\begin{tcolorbox}[
+  colback=headbg, colframe=rulegold, arc=0pt,
+  boxrule=0pt, bottomrule=1pt,
+  left=10pt, right=10pt, top=6pt, bottom=5pt,
+  before skip=0pt, after skip=6pt,
+  width=\textwidth, nobeforeafter]
+  \centering
+  {\color{gold}\fontsize{16}{19}\selectfont\bfseries MITRA}\enspace
+  {\color{bodytext}\fontsize{11}{13}\selectfont\bfseries
+    Agentic RAG for On-Premise Knowledge Access in Physics Collaborations}\\[3pt]
+  {\color{sdim}\fontsize{7.5}{9}\selectfont
+    S~Shriprasad$^{1}$\enspace Ananyaa~S$^{1}$\enspace
+    Abhishikth~Mallampalli$^{2}$\enspace Patanjali~SLPSK$^{1}$\quad
+    {\fontsize{6.5}{8}\selectfont\color{sdim!75}\itshape
+      $^{1}$WSAI, IIT Madras\quad
+      $^{2}$University of Wisconsin–Madison\quad
+      WSAI Annual Research Showcase · May 2026}}
+\end{tcolorbox}
+
+% ════════ BODY: 3 columns, zero outer margins ════════════════
+\begin{columns}[t, totalwidth=\textwidth]
+
+%% ── COL 1 (26%): Objective + Overview ──────────────────────
+\begin{column}{0.255\textwidth}
+
+\msec{Objective \& Case Study}
+{\fontsize{7.5}{9.5}\selectfont\color{bodytext}%
+  Large organisations hold knowledge in
+  \textbf{\color{sblue}structured} (documents, images, presentations) and
+  \textbf{\color{samber}unstructured} (emails, chats)
+  \textbf{data silos}.
+  CMS (${\sim}4{,}000$ scientists, 200+ working groups) cannot retrieve
+  physics documentation via keyword search.
+  \textbf{\color{gold}MITRA} delivers instant, \textbf{cited}
+  natural-language answers via LangGraph + LanceDB,
+  fully \textbf{on-premise}.%
+\par\vspace{4pt}%
+{\fontsize{6.5}{8}\selectfont\color{gold}%
+  \textbullet~Single 16~GB GPU\enspace
+  \textbullet~No Internet\enspace
+  \textbullet~Privacy-Preserving\enspace
+  \textbullet~Open-Source Models}}
+
+\vspace{2pt}
+\msec{System Overview}
+\dcap{CMS organisation: shifters, analysts, and MITRA pipeline}
+% overview aspect ratio 1110×530 = 2.09:1
+\includegraphics[width=\linewidth,keepaspectratio]{images/overview.pdf}
+
+\vspace{4pt}
+\msec{Query Types}
+{\fontsize{7.5}{10}\selectfont%
+\textbf{\color{sgreen}Summary} {\color{sdim}— targeted factual lookup}\\[2pt]
+\textbf{\color{sblue}Discovery} {\color{sdim}— cross-group document search}\\[2pt]
+\textbf{\color{gold}Cross-Analysis} {\color{sdim}— multi-document comparison}}
+
+\end{column}
+\hspace{6pt}
+
+%% ── COL 2 (46%): Storage then Pipeline stacked ─────────────
+\begin{column}{0.455\textwidth}
+
+\msec{Hierarchical Storage Architecture}
+\dcap{Documents → Markdown → Parent sections (SQLite) + Child chunks (LanceDB, 512 tokens, 768-dim)}
+% storage aspect ratio 1060×500 = 2.12:1 — full width → natural height
+\begin{center}
+\includegraphics[width=0.97\linewidth,keepaspectratio]{images/storage_diagram.pdf}
+\end{center}
+
+\vspace{4pt}
+\msec{Agentic Pipeline (LangGraph)}
+\dcap{Router → Retriever (top-20 ANN) → Grader (BGE reranker, top-5) → Synthesizer (Gemma-3) → Cited answer}
+% pipeline aspect ratio 1120×840 = 1.33:1 — limit height to leave room
+\begin{center}
+\includegraphics[width=0.97\linewidth,keepaspectratio]{images/pipeline_diagram.pdf}
+\end{center}
+
+\end{column}
+\hspace{6pt}
+
+%% ── COL 3 (27%): Config + Future ───────────────────────────
+\begin{column}{0.258\textwidth}
+
+\msec{System Configuration}
+\renewcommand{\arraystretch}{1.18}
+{\fontsize{7.5}{9.5}\selectfont
+\begin{tabular}{@{}p{1.4cm}@{\hspace{6pt}}l@{}}
+  {\color{gold}\bfseries LLM}       & {\color{bodytext}Gemma-3-4b-it (4-bit)}     \\
+  {\color{gold}\bfseries Embedder}  & {\color{bodytext}Nomic-Embed-v1.5 (768-dim)}\\
+  {\color{gold}\bfseries Reranker}  & {\color{bodytext}BGE-Reranker-v2-m3}        \\
+  {\color{gold}\bfseries GPU}       & {\color{bodytext}Tesla T4 · 15 GB VRAM}     \\
+  {\color{gold}\bfseries Storage}   & {\color{bodytext}LanceDB + SQLite}          \\
+  {\color{gold}\bfseries Stack}     & {\color{bodytext}LangGraph · FastAPI · React}\\
+  {\color{gold}\bfseries Retrieval} & {\color{bodytext}Top-20 $\to$ top-5; 2 retries}\\
+\end{tabular}}
+
+\vspace{4pt}
+\msec{Conclusion}
+{\fontsize{7.5}{9.5}\selectfont\color{bodytext}%
+  MITRA demonstrates that a single 16\,GB GPU is sufficient to serve a
+  full agentic RAG pipeline — retrieval, reranking, and synthesis —
+  with no internet dependency.
+  Hierarchical parent-child storage eliminates cross-analysis
+  contamination across 200+ CMS groups.
+  LangGraph checkpointing recovers from GPU preemption.}
+
+\vspace{4pt}
+\msec{Future Work}
+{\fontsize{7.5}{9.5}\selectfont\color{bodytext}%
+{\color{sblue}$\triangleright$}~\textbf{AI for Law:}
+  Extend to legal knowledge bases — case law, contracts, Q\&A on-premise\\[3pt]
+{\color{sgreen}$\triangleright$}~\textbf{Open-Source (July 2026):}
+  Codebase, ingestion pipeline \& evaluation benchmarks\\[3pt]
+{\color{samber}$\triangleright$}~\textbf{Privacy \& Security:}
+  Prompt injection, retrieval poisoning, membership inference\\[3pt]
+{\color{sdim}$\triangleright$}~\textbf{Multimodal:}
+  Figures, plots, tables via vision-language models}
+
+\end{column}
+\end{columns}
+
+\vfill
+% footer rule
+\noindent{\color{rulegold!40}\rule{\textwidth}{0.5pt}}\\[2pt]
+\centering{\color{sdim}\fontsize{6}{7}\selectfont
+  WSAI Annual Research Showcase 2026, IIT Madras\enspace·\enspace
+  May 2026\enspace·\enspace
+  \texttt{da25e054@smail.iitm.ac.in}}
+
